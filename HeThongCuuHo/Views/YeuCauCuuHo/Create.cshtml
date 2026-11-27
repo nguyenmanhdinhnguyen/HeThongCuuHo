@@ -1764,25 +1764,25 @@
                     const iconGhim = L.divIcon({
                         className: "",
                         html: `
-                                    <div style="
-                                        width:36px;
-                                        height:36px;
-                                        background:${mauGhim};
-                                        border:3px solid white;
-                                        border-radius:50% 50% 50% 0;
-                                        transform:rotate(-45deg);
-                                        box-shadow:0 3px 8px rgba(0,0,0,.35);
-                                        display:flex;
-                                        align-items:center;
-                                        justify-content:center;
-                                    ">
-                                        <i class="fa-solid fa-store" style="
-                                            color:white;
-                                            font-size:14px;
-                                            transform:rotate(45deg);
-                                        "></i>
-                                    </div>
-                                `,
+                                                <div style="
+                                                    width:36px;
+                                                    height:36px;
+                                                    background:${mauGhim};
+                                                    border:3px solid white;
+                                                    border-radius:50% 50% 50% 0;
+                                                    transform:rotate(-45deg);
+                                                    box-shadow:0 3px 8px rgba(0,0,0,.35);
+                                                    display:flex;
+                                                    align-items:center;
+                                                    justify-content:center;
+                                                ">
+                                                    <i class="fa-solid fa-store" style="
+                                                        color:white;
+                                                        font-size:14px;
+                                                        transform:rotate(45deg);
+                                                    "></i>
+                                                </div>
+                                            `,
                         iconSize: [36, 36],
                         iconAnchor: [18, 36],
                         popupAnchor: [0, -36]
@@ -1794,28 +1794,28 @@
                     );
 
                     const popup = `
-                                <div style="min-width:190px;font-family:Inter,sans-serif;">
-                                    <div style="font-weight:800;font-size:13px;color:#263445;margin-bottom:7px;">
-                                        ${index === 0 ? '⭐ ' : ''}
-                                        ${escapeHtml(shop.tenCH || 'Cửa hàng')}
-                                    </div>
+                                            <div style="min-width:190px;font-family:Inter,sans-serif;">
+                                                <div style="font-weight:800;font-size:13px;color:#263445;margin-bottom:7px;">
+                                                    ${index === 0 ? '⭐ ' : ''}
+                                                    ${escapeHtml(shop.tenCH || 'Cửa hàng')}
+                                                </div>
 
-                                    <div style="font-size:11px;color:#687789;margin-bottom:6px;">
-                                        <i class="fa-solid fa-location-dot text-danger"></i>
-                                        ${escapeHtml(shop.diaChi || 'Chưa có địa chỉ')}
-                                    </div>
+                                                <div style="font-size:11px;color:#687789;margin-bottom:6px;">
+                                                    <i class="fa-solid fa-location-dot text-danger"></i>
+                                                    ${escapeHtml(shop.diaChi || 'Chưa có địa chỉ')}
+                                                </div>
 
-                                    <div style="font-size:11px;color:#e53935;font-weight:700;margin-bottom:6px;">
-                                        <i class="fa-solid fa-route"></i>
-                                        ${Number(shop.khoangCach || 0).toFixed(2)} km
-                                    </div>
+                                                <div style="font-size:11px;color:#e53935;font-weight:700;margin-bottom:6px;">
+                                                    <i class="fa-solid fa-route"></i>
+                                                    ${Number(shop.khoangCach || 0).toFixed(2)} km
+                                                </div>
 
-                                    <div style="font-size:11px;color:#687789;">
-                                        <i class="fa-solid fa-phone"></i>
-                                        ${escapeHtml(shop.soDienThoai || 'Chưa có số điện thoại')}
-                                    </div>
-                                </div>
-                            `;
+                                                <div style="font-size:11px;color:#687789;">
+                                                    <i class="fa-solid fa-phone"></i>
+                                                    ${escapeHtml(shop.soDienThoai || 'Chưa có số điện thoại')}
+                                                </div>
+                                            </div>
+                                        `;
 
                     markerCuaHang.bindPopup(popup);
                     markerCuaHang.addTo(nhomGhimCuaHang);
@@ -1875,12 +1875,12 @@
                             nhomGhimCuaHang.clearLayers();
 
                             shopList.innerHTML = `
-                                        <div class="shop-empty">
-                                            <i class="fa-solid fa-store-slash fa-2x mb-2"></i>
-                                            <div>Không tìm thấy cửa hàng nào có tọa độ hợp lệ.</div>
-                                            <div class="mt-2">Vui lòng thử chọn vị trí khác.</div>
-                                        </div>
-                                    `;
+                                                    <div class="shop-empty">
+                                                        <i class="fa-solid fa-store-slash fa-2x mb-2"></i>
+                                                        <div>Không tìm thấy cửa hàng nào có tọa độ hợp lệ.</div>
+                                                        <div class="mt-2">Vui lòng thử chọn vị trí khác.</div>
+                                                    </div>
+                                                `;
 
                             return;
                         }
