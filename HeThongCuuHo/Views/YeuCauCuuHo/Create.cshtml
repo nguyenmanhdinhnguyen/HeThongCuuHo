@@ -10,7 +10,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Gửi yêu cầu cứu hộ | NHA TRANG RESCUE</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -30,7 +29,6 @@
                 color: #263445;
             }
 
-            /* SIDEBAR */
             .sidebar {
                 width: 260px;
                 height: 100vh;
@@ -54,7 +52,7 @@
                 width: 43px;
                 height: 43px;
                 background: #e53935;
-                border-radius: 12px;
+                border-radius: 6px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -95,7 +93,7 @@
                 padding: 13px 14px;
                 color: #bdc7d4;
                 text-decoration: none;
-                border-radius: 9px;
+                border-radius: 5px;
                 margin-bottom: 5px;
                 font-size: 12px;
                 font-weight: 600;
@@ -134,7 +132,7 @@
                 padding: 13px 14px;
                 background: transparent;
                 border: 0;
-                border-radius: 9px;
+                border-radius: 5px;
                 color: #bdc7d4;
                 font-family: inherit;
                 font-size: 12px;
@@ -153,7 +151,6 @@
                     text-align: center;
                 }
 
-            /* MAIN */
             .main {
                 margin-left: 260px;
                 padding: 30px 35px;
@@ -164,7 +161,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                margin-bottom: 28px;
+                margin-bottom: 25px;
                 gap: 15px;
             }
 
@@ -187,7 +184,7 @@
                 gap: 12px;
                 background: white;
                 padding: 9px 15px;
-                border-radius: 12px;
+                border-radius: 6px;
                 border: 1px solid #edf0f4;
                 box-shadow: 0 3px 12px rgba(0,0,0,.025);
             }
@@ -215,15 +212,14 @@
                 margin-top: 3px;
             }
 
-            /* WELCOME */
             .welcome {
                 background: linear-gradient(115deg, #e53935, #bd2525);
-                border-radius: 16px;
-                padding: 27px 30px;
+                border-radius: 8px;
+                padding: 25px 28px;
                 color: white;
                 position: relative;
                 overflow: hidden;
-                margin-bottom: 27px;
+                margin-bottom: 22px;
                 box-shadow: 0 8px 22px rgba(229, 57, 53, .13);
             }
 
@@ -233,13 +229,13 @@
                     font-weight: 900;
                     position: absolute;
                     right: 55px;
-                    top: 10px;
-                    font-size: 110px;
+                    top: 8px;
+                    font-size: 105px;
                     color: rgba(255,255,255,.09);
                 }
 
                 .welcome h2 {
-                    font-size: 21px;
+                    font-size: 20px;
                     font-weight: 800;
                     margin-bottom: 8px;
                     position: relative;
@@ -252,15 +248,15 @@
                     margin: 0;
                     position: relative;
                     z-index: 1;
+                    line-height: 1.7;
                 }
 
-            /* FORM */
             .form-card {
                 background: white;
                 border: 1px solid #edf0f4;
-                border-radius: 13px;
-                padding: 25px;
-                margin-bottom: 18px;
+                border-radius: 7px;
+                padding: 24px;
+                margin-bottom: 16px;
                 box-shadow: 0 3px 12px rgba(0,0,0,.025);
             }
 
@@ -289,7 +285,7 @@
             .form-control,
             .form-select {
                 padding: 11px 13px;
-                border-radius: 8px;
+                border-radius: 5px;
                 border: 1px solid #dfe5ed;
                 font-size: 12px;
                 color: #263445;
@@ -311,12 +307,11 @@
                 font-size: 11px;
             }
 
-            /* VEHICLE BUTTON */
             .btn-add-vehicle {
                 background: #182638;
                 color: white;
                 border: none;
-                border-radius: 8px;
+                border-radius: 5px;
                 padding: 11px 16px;
                 font-size: 11px;
                 font-weight: 700;
@@ -329,10 +324,9 @@
                     color: white;
                 }
 
-            /* MAP */
             #map {
                 height: 370px;
-                border-radius: 11px;
+                border-radius: 7px;
                 border: 1px solid #e5eaf0;
                 z-index: 1;
             }
@@ -347,11 +341,10 @@
                 .map-actions .btn {
                     font-size: 11px;
                     font-weight: 700;
-                    border-radius: 8px;
+                    border-radius: 5px;
                     padding: 10px 14px;
                 }
 
-            /* SHOP LIST */
             .shop-list {
                 margin-top: 22px;
             }
@@ -363,12 +356,33 @@
                 margin-bottom: 12px;
             }
 
+            #shopList {
+                max-height: 500px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                padding: 2px 7px 2px 0;
+                scrollbar-width: thin;
+                scrollbar-color: #c5ccd5 #f1f3f6;
+            }
+
+                #shopList::-webkit-scrollbar {
+                    width: 7px;
+                }
+
+                #shopList::-webkit-scrollbar-track {
+                    background: #f1f3f6;
+                }
+
+                #shopList::-webkit-scrollbar-thumb {
+                    background: #c5ccd5;
+                }
+
             .shop-loading,
             .shop-empty {
                 padding: 20px;
                 background: #f7f8fa;
                 border: 1px dashed #dfe5ed;
-                border-radius: 10px;
+                border-radius: 6px;
                 text-align: center;
                 font-size: 12px;
                 color: #8290a1;
@@ -379,10 +393,10 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 15px;
-                padding: 16px;
+                padding: 15px;
                 border: 1px solid #e5eaf0;
-                border-radius: 11px;
-                margin-bottom: 10px;
+                border-radius: 6px;
+                margin-bottom: 9px;
                 background: white;
                 transition: .2s;
             }
@@ -431,7 +445,7 @@
                 background: white;
                 border: 1px solid #e53935;
                 color: #e53935;
-                border-radius: 8px;
+                border-radius: 5px;
                 padding: 9px 13px;
                 font-size: 11px;
                 font-weight: 800;
@@ -449,19 +463,18 @@
                 background: #eaf8ef;
                 border: 1px solid #b8e5c5;
                 color: #237443;
-                border-radius: 9px;
+                border-radius: 5px;
                 padding: 12px 15px;
                 font-size: 11px;
                 font-weight: 700;
                 margin-top: 12px;
             }
 
-            /* SUPPORT OPTIONS */
             .support-option {
                 display: block;
-                border: 2px solid #e5eaf0;
-                border-radius: 11px;
-                padding: 19px;
+                border: 1px solid #e5eaf0;
+                border-radius: 6px;
+                padding: 18px;
                 height: 100%;
                 cursor: pointer;
                 transition: .2s;
@@ -472,7 +485,7 @@
                 }
 
                 .support-option.selected {
-                    border-color: #e53935;
+                    border: 2px solid #e53935;
                     background: #fff6f6;
                 }
 
@@ -502,20 +515,19 @@
                 background: #fff8e8;
                 border: 1px solid #f5dfaa;
                 padding: 13px 15px;
-                border-radius: 9px;
+                border-radius: 5px;
                 margin-bottom: 17px;
                 color: #74551a;
                 font-size: 11px;
                 line-height: 1.7;
             }
 
-            /* BUTTONS */
             .btn-submit {
                 background: #e53935;
                 border: none;
                 color: white;
                 padding: 12px 22px;
-                border-radius: 8px;
+                border-radius: 5px;
                 font-size: 11px;
                 font-weight: 800;
                 transition: .2s;
@@ -538,10 +550,9 @@
                     color: #e53935;
                 }
 
-            /* MODAL */
             .modal-content {
                 border: none;
-                border-radius: 14px;
+                border-radius: 7px;
                 overflow: hidden;
             }
 
@@ -571,16 +582,15 @@
                 .modal-footer .btn {
                     font-size: 11px;
                     font-weight: 700;
-                    border-radius: 8px;
+                    border-radius: 5px;
                     padding: 9px 15px;
                 }
 
             .alert {
                 font-size: 12px;
-                border-radius: 9px;
+                border-radius: 5px;
             }
 
-            /* FOOTER */
             .footer {
                 text-align: center;
                 color: #a0a8b3;
@@ -588,7 +598,134 @@
                 padding: 20px 0 5px;
             }
 
-            /* RESPONSIVE */
+
+            .wizard-progress {
+                background: white;
+                border: 1px solid #edf0f4;
+                border-radius: 7px;
+                padding: 22px;
+                margin-bottom: 20px;
+            }
+
+            .progress-steps {
+                display: flex;
+                justify-content: space-between;
+                position: relative;
+                gap: 10px;
+            }
+
+                .progress-steps::before {
+                    content: "";
+                    position: absolute;
+                    height: 3px;
+                    background: #e5eaf0;
+                    top: 17px;
+                    left: 10%;
+                    right: 10%;
+                }
+
+            .progress-step {
+                flex: 1;
+                text-align: center;
+                position: relative;
+                z-index: 1;
+            }
+
+            .step-number {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: #edf0f4;
+                color: #8994a3;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 9px;
+                font-size: 12px;
+                font-weight: 800;
+                border: 3px solid white;
+            }
+
+            .progress-step.active .step-number,
+            .progress-step.completed .step-number {
+                background: #e53935;
+                color: white;
+            }
+
+            .step-label {
+                font-size: 11px;
+                font-weight: 700;
+                color: #8994a3;
+            }
+
+            .progress-step.active .step-label,
+            .progress-step.completed .step-label {
+                color: #e53935;
+            }
+
+
+            .wizard-step {
+                display: none;
+            }
+
+                .wizard-step.active {
+                    display: block;
+                    animation: slideIn .3s ease;
+                }
+
+            @@keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            .wizard-navigation {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 25px;
+            }
+
+            .btn-wizard {
+                border: none;
+                border-radius: 5px;
+                padding: 12px 22px;
+                font-size: 11px;
+                font-weight: 800;
+            }
+
+            .btn-next {
+                background: #e53935;
+                color: white;
+            }
+
+                .btn-next:hover {
+                    background: #c92c29;
+                    color: white;
+                }
+
+            .btn-prev {
+                background: #e9edf2;
+                color: #596779;
+            }
+
+                .btn-prev:hover {
+                    background: #dce2e9;
+                }
+
+            .step-description {
+                color: #8994a3;
+                font-size: 11px;
+                margin: -12px 0 20px;
+            }
+
             @@media (max-width: 900px) {
                 .sidebar {
                     width: 70px;
@@ -653,11 +790,11 @@
                     }
 
                 .welcome {
-                    padding: 22px;
+                    padding: 20px;
                 }
 
                     .welcome h2 {
-                        font-size: 18px;
+                        font-size: 17px;
                     }
 
                     .welcome::after {
@@ -667,7 +804,7 @@
                     }
 
                 .form-card {
-                    padding: 18px;
+                    padding: 17px;
                 }
 
                 #map {
@@ -686,13 +823,28 @@
                 .btn-select-shop {
                     width: 100%;
                 }
+
+                .wizard-progress {
+                    padding: 15px 8px;
+                }
+
+                .step-label {
+                    font-size: 9px;
+                }
+
+                .wizard-navigation {
+                    flex-wrap: wrap;
+                }
+
+                .btn-wizard {
+                    padding: 11px 15px;
+                }
             }
     </style>
 </head>
 
 <body>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="brand">
@@ -754,7 +906,6 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main">
 
         <div class="topbar">
@@ -771,13 +922,12 @@
                 </div>
 
                 <div class="user-text">
-                    <div class="user-name">Khách hàng</div>
-                    <div class="user-role">NHA TRANG RESCUE</div>
+                    <div class="user-name">@Model.HoTen</div>
+                    <div class="user-role">Khách hàng</div>
                 </div>
             </div>
         </div>
 
-        <!-- WELCOME BANNER -->
         <section class="welcome">
             <h2>Gửi yêu cầu hỗ trợ phương tiện</h2>
             <p>
@@ -804,245 +954,364 @@
             <div asp-validation-summary="ModelOnly"
                  class="alert alert-danger"></div>
 
-            <!-- 1. VEHICLE -->
-            <div class="form-card">
 
-                <h5 class="section-title">
-                    <i class="fa-solid fa-car"></i>
-                    1. Thông tin phương tiện
-                </h5>
+            <div class="wizard-progress">
+                <div class="progress-steps">
 
-                <label asp-for="MaPT" class="form-label">
-                    Chọn phương tiện cần hỗ trợ
-                </label>
+                    <div class="progress-step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Phương tiện</div>
+                    </div>
 
-                <div class="d-flex gap-2 flex-wrap">
+                    <div class="progress-step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Sự cố</div>
+                    </div>
 
-                    <div class="flex-grow-1">
-                        <select asp-for="MaPT"
-                                asp-items="Model.DanhSachPhuongTien"
-                                class="form-select"
-                                id="selectPhuongTien">
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Vị trí</div>
+                    </div>
 
-                            <option value="">-- Chọn phương tiện --</option>
+                    <div class="progress-step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Hỗ trợ</div>
+                    </div>
 
+                </div>
+            </div>
+
+
+            <div class="wizard-step active" data-step="1">
+
+                <div class="form-card">
+
+                    <h5 class="section-title">
+                        <i class="fa-solid fa-car"></i>
+                        1. Thông tin phương tiện
+                    </h5>
+
+                    <p class="step-description">
+                        Chọn phương tiện mà bạn muốn yêu cầu cứu hộ hoặc sửa chữa.
+                    </p>
+
+                    <label asp-for="MaPT" class="form-label">
+                        Chọn phương tiện cần hỗ trợ
+                    </label>
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <div class="flex-grow-1">
+                            <select asp-for="MaPT"
+                                    asp-items="Model.DanhSachPhuongTien"
+                                    class="form-select"
+                                    id="selectPhuongTien">
+
+                                <option value="">-- Chọn phương tiện --</option>
+
+                            </select>
+                        </div>
+
+                        <button type="button"
+                                class="btn-add-vehicle"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalThemPhuongTien">
+
+                            <i class="fa-solid fa-plus me-2"></i>
+                            Thêm phương tiện
+
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="MaPT" class="text-danger"></span>
+
+                    <div class="form-text mt-2">
+                        Chưa có phương tiện? Nhấn nút Thêm phương tiện để đăng ký xe mới.
+                    </div>
+
+                </div>
+
+                <div class="wizard-navigation">
+
+                    <a href="/KhachHang/Index" class="btn-back">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Hủy yêu cầu
+                    </a>
+
+                    <button type="button" class="btn-wizard btn-next" onclick="nextStep()">
+                        Tiếp tục
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="wizard-step" data-step="2">
+
+                <div class="form-card">
+
+                    <h5 class="section-title">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        2. Mô tả sự cố
+                    </h5>
+
+                    <p class="step-description">
+                        Cung cấp thông tin về tình trạng hiện tại của phương tiện.
+                    </p>
+
+                    <label class="form-label">
+                        Xe của bạn đang gặp vấn đề gì?
+                    </label>
+
+                    <select id="chonSuCo" class="form-select mb-3">
+                        <option value="">-- Chọn vấn đề xe đang gặp phải --</option>
+                        <option value="Xe không khởi động được">Xe không khởi động được</option>
+                        <option value="Xe bị chết máy giữa đường">Xe bị chết máy giữa đường</option>
+                        <option value="Xe bị thủng hoặc xì lốp">Xe bị thủng hoặc xì lốp</option>
+                        <option value="Xe bị hết bình ắc quy">Xe bị hết bình ắc quy</option>
+                        <option value="Xe bị hết nhiên liệu">Xe bị hết nhiên liệu</option>
+                        <option value="Xe bị hỏng phanh">Xe bị hỏng phanh</option>
+                        <option value="Xe bị hỏng động cơ">Xe bị hỏng động cơ</option>
+                        <option value="Xe bị nóng máy">Xe bị nóng máy</option>
+                        <option value="Xe bị rò rỉ dầu hoặc nước làm mát">Xe bị rò rỉ dầu hoặc nước làm mát</option>
+                        <option value="Xe bị kẹt bánh hoặc hỏng lốp">Xe bị kẹt bánh hoặc hỏng lốp</option>
+                        <option value="Xe gặp sự cố về hệ thống điện">Xe gặp sự cố về hệ thống điện</option>
+                        <option value="Xe bị hỏng hộp số">Xe bị hỏng hộp số</option>
+                        <option value="Xe bị tai nạn giao thông">Xe bị tai nạn giao thông</option>
+                        <option value="Xe bị ngập nước">Xe bị ngập nước</option>
+                        <option value="Xe gặp sự cố khác">Xe gặp sự cố khác</option>
+                    </select>
+
+                    <label asp-for="MoTaSuCo" class="form-label">
+                        Mô tả chi tiết sự cố
+                    </label>
+
+                    <textarea asp-for="MoTaSuCo"
+                              id="moTaSuCo"
+                              class="form-control"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Chọn vấn đề ở phía trên hoặc mô tả chi tiết tình trạng xe..."></textarea>
+
+                    <span asp-validation-for="MoTaSuCo" class="text-danger"></span>
+
+                    <div class="form-text mt-2">
+                        Bạn có thể bổ sung thêm tình trạng xe, dấu hiệu hư hỏng hoặc thông tin cần lưu ý.
+                    </div>
+
+                    <div class="mt-3">
+                        <label asp-for="MucDoUuTien" class="form-label">
+                            Mức độ ưu tiên
+                        </label>
+
+                        <select asp-for="MucDoUuTien" class="form-select">
+                            <option value="Bình thường">Bình thường</option>
+                            <option value="Khẩn cấp">Khẩn cấp</option>
+                            <option value="Rất khẩn cấp">Rất khẩn cấp</option>
                         </select>
                     </div>
 
-                    <button type="button"
-                            class="btn-add-vehicle"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modalThemPhuongTien">
-
-                        <i class="fa-solid fa-plus me-2"></i>
-                        Thêm phương tiện
-
-                    </button>
-
                 </div>
 
-                <span asp-validation-for="MaPT" class="text-danger"></span>
+                <div class="wizard-navigation">
 
-                <div class="form-text mt-2">
-                    Chưa có phương tiện? Nhấn nút Thêm phương tiện để đăng ký xe mới.
+                    <button type="button" class="btn-wizard btn-prev" onclick="prevStep()">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Quay lại
+                    </button>
+
+                    <button type="button" class="btn-wizard btn-next" onclick="nextStep()">
+                        Tiếp tục
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+
                 </div>
 
             </div>
 
-            <!-- 2. DESCRIPTION -->
-            <div class="form-card">
+     
 
-                <h5 class="section-title">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    2. Mô tả sự cố
-                </h5>
+            <div class="wizard-step" data-step="3">
 
-                <label asp-for="MoTaSuCo" class="form-label">
-                    Xe của bạn đang gặp vấn đề gì?
-                </label>
+                <div class="form-card">
 
-                <textarea asp-for="MoTaSuCo"
-                          id="moTaSuCo"
-                          class="form-control"
-                          rows="4"
-                          maxlength="500"
-                          placeholder="Ví dụ: Xe bị thủng lốp, chết máy, hỏng động cơ, không thể khởi động..."></textarea>
+                    <h5 class="section-title">
+                        <i class="fa-solid fa-location-dot"></i>
+                        3. Vị trí cần cứu hộ
+                    </h5>
 
-                <span asp-validation-for="MoTaSuCo" class="text-danger"></span>
+                    <p class="step-description">
+                        Xác định vị trí phương tiện để hệ thống tìm các cửa hàng gần bạn.
+                    </p>
 
-                <div class="form-text mt-2">
-                    Mô tả càng chi tiết, nhân viên càng dễ chuẩn bị phương án hỗ trợ.
-                </div>
+                    <div class="map-actions">
 
-                <div class="mt-3">
-                    <label asp-for="MucDoUuTien" class="form-label">
-                        Mức độ ưu tiên
-                    </label>
+                        <button type="button" class="btn btn-danger" id="btnGPS">
+                            <i class="fa-solid fa-crosshairs me-2"></i>
+                            Lấy vị trí hiện tại
+                        </button>
 
-                    <select asp-for="MucDoUuTien" class="form-select">
-                        <option value="Bình thường">Bình thường</option>
-                        <option value="Khẩn cấp">Khẩn cấp</option>
-                        <option value="Rất khẩn cấp">Rất khẩn cấp</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <!-- 3. LOCATION -->
-            <div class="form-card">
-
-                <h5 class="section-title">
-                    <i class="fa-solid fa-location-dot"></i>
-                    3. Vị trí cần cứu hộ
-                </h5>
-
-                <div class="map-actions">
-
-                    <button type="button" class="btn btn-danger" id="btnGPS">
-                        <i class="fa-solid fa-crosshairs me-2"></i>
-                        Lấy vị trí hiện tại
-                    </button>
-
-                    <button type="button" class="btn btn-outline-secondary" id="btnDefault">
-                        <i class="fa-solid fa-rotate-left me-2"></i>
-                        Về Nha Trang
-                    </button>
-
-                </div>
-
-                <div class="mb-3">
-                    <label asp-for="DiaDiem" class="form-label">
-                        Địa chỉ cụ thể
-                    </label>
-
-                    <input asp-for="DiaDiem"
-                           id="diaDiem"
-                           class="form-control"
-                           maxlength="255"
-                           placeholder="Nhập địa chỉ hoặc chọn vị trí trên bản đồ">
-
-                    <span asp-validation-for="DiaDiem" class="text-danger"></span>
-                </div>
-
-                <div id="map"></div>
-
-                <!-- DANH SÁCH CỬA HÀNG -->
-                <div class="shop-list">
-
-                    <h6 class="shop-list-title">
-                        <i class="fa-solid fa-store text-danger me-2"></i>
-                        CÁC CỬA HÀNG GẦN VỊ TRÍ CỦA BẠN
-                    </h6>
-
-                    <div id="shopLoading" class="shop-loading">
-                        <i class="fa-solid fa-location-crosshairs me-2"></i>
-                        Đang tìm cửa hàng gần bạn...
-                    </div>
-
-                    <div id="shopList"></div>
-
-                    <div id="shopSelectedMessage"
-                         class="shop-selected-message">
-
-                        <i class="fa-solid fa-circle-check me-2"></i>
-                        <span id="shopSelectedName"></span>
+                        <button type="button" class="btn btn-outline-secondary" id="btnDefault">
+                            <i class="fa-solid fa-rotate-left me-2"></i>
+                            Về Nha Trang
+                        </button>
 
                     </div>
 
-                    <span asp-validation-for="MaCH"
-                          class="text-danger"></span>
+                    <div class="mb-3">
+                        <label asp-for="DiaDiem" class="form-label">
+                            Địa chỉ cụ thể
+                        </label>
+
+                        <input asp-for="DiaDiem"
+                               id="diaDiem"
+                               class="form-control"
+                               maxlength="255"
+                               placeholder="Nhập địa chỉ hoặc chọn vị trí trên bản đồ">
+
+                        <span asp-validation-for="DiaDiem" class="text-danger"></span>
+                    </div>
+
+                    <div id="map"></div>
+
+                    <div class="shop-list">
+
+                        <h6 class="shop-list-title">
+                            <i class="fa-solid fa-store text-danger me-2"></i>
+                            CÁC CỬA HÀNG GẦN VỊ TRÍ CỦA BẠN
+                        </h6>
+
+                        <div id="shopLoading" class="shop-loading">
+                            <i class="fa-solid fa-location-crosshairs me-2"></i>
+                            Đang tìm cửa hàng gần bạn...
+                        </div>
+
+                        <div id="shopList"></div>
+
+                        <div id="shopSelectedMessage" class="shop-selected-message">
+                            <i class="fa-solid fa-circle-check me-2"></i>
+                            <span id="shopSelectedName"></span>
+                        </div>
+
+                        <span asp-validation-for="MaCH" class="text-danger"></span>
+
+                        <div class="form-text mt-2">
+                            Vui lòng chọn một cửa hàng để gửi yêu cầu cứu hộ trực tiếp đến cửa hàng đó.
+                        </div>
+
+                    </div>
+
+                    <input asp-for="MaCH" type="hidden" id="maCH">
+                    <input asp-for="ViDo" type="hidden" id="viDo">
+                    <input asp-for="KinhDo" type="hidden" id="kinhDo">
 
                     <div class="form-text mt-2">
-                        Vui lòng chọn một cửa hàng để gửi yêu cầu cứu hộ trực tiếp đến cửa hàng đó.
+                        Bạn có thể nhấn vào bản đồ hoặc kéo ghim để điều chỉnh vị trí chính xác.
                     </div>
 
                 </div>
 
-                <input asp-for="MaCH" type="hidden" id="maCH">
+                <div class="wizard-navigation">
 
-                <div class="form-text mt-2">
-                    Bạn có thể nhấn vào bản đồ hoặc kéo ghim để điều chỉnh vị trí chính xác.
+                    <button type="button" class="btn-wizard btn-prev" onclick="prevStep()">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Quay lại
+                    </button>
+
+                    <button type="button" class="btn-wizard btn-next" onclick="nextStep()">
+                        Tiếp tục
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+
                 </div>
-
-                <input asp-for="ViDo" type="hidden" id="viDo">
-                <input asp-for="KinhDo" type="hidden" id="kinhDo">
 
             </div>
 
-            <!-- 4. SUPPORT TYPE -->
-            <div class="form-card">
+          
 
-                <h5 class="section-title">
-                    <i class="fa-solid fa-truck-fast"></i>
-                    4. Hình thức hỗ trợ
-                </h5>
+            <div class="wizard-step" data-step="4">
 
-                <div class="suggestion" id="goiY">
-                    <i class="fa-solid fa-lightbulb me-2"></i>
-                    Hệ thống sẽ đề xuất hình thức hỗ trợ dựa trên mô tả sự cố.
-                    Bạn có thể thay đổi lựa chọn.
-                </div>
+                <div class="form-card">
 
-                <div class="row g-3">
+                    <h5 class="section-title">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        4. Hình thức hỗ trợ
+                    </h5>
 
-                    <div class="col-md-6">
-                        <label class="support-option" id="optionSuaTaiCho">
+                    <p class="step-description">
+                        Chọn phương án hỗ trợ phù hợp với tình trạng phương tiện của bạn.
+                    </p>
 
-                            <input type="radio"
-                                   asp-for="HinhThucHoTro"
-                                   value="SuaTaiCho">
-
-                            <br>
-
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
-
-                            <h6>Sửa chữa tại chỗ</h6>
-
-                            <p class="text-muted mb-0">
-                                Nhân viên kỹ thuật đến vị trí của bạn để kiểm tra và sửa chữa.
-                            </p>
-
-                        </label>
+                    <div class="suggestion" id="goiY">
+                        <i class="fa-solid fa-lightbulb me-2"></i>
+                        Hệ thống sẽ đề xuất hình thức hỗ trợ dựa trên mô tả sự cố.
+                        Bạn có thể thay đổi lựa chọn.
                     </div>
 
-                    <div class="col-md-6">
-                        <label class="support-option" id="optionCuuHo">
+                    <div class="row g-3">
 
-                            <input type="radio"
-                                   asp-for="HinhThucHoTro"
-                                   value="CuuHoVeTiem">
+                        <div class="col-md-6">
+                            <label class="support-option" id="optionSuaTaiCho">
 
-                            <br>
+                                <input type="radio"
+                                       asp-for="HinhThucHoTro"
+                                       value="SuaTaiCho">
 
-                            <i class="fa-solid fa-truck-pickup"></i>
+                                <br>
 
-                            <h6>Cứu hộ đưa xe về tiệm</h6>
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
 
-                            <p class="text-muted mb-0">
-                                Xe được hỗ trợ vận chuyển về cửa hàng để kiểm tra và sửa chữa.
-                            </p>
+                                <h6>Sửa chữa tại chỗ</h6>
 
-                        </label>
+                                <p class="text-muted mb-0">
+                                    Nhân viên kỹ thuật đến vị trí của bạn để kiểm tra và sửa chữa.
+                                </p>
+
+                            </label>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="support-option" id="optionCuuHo">
+
+                                <input type="radio"
+                                       asp-for="HinhThucHoTro"
+                                       value="CuuHoVeTiem">
+
+                                <br>
+
+                                <i class="fa-solid fa-truck-pickup"></i>
+
+                                <h6>Cứu hộ đưa xe về tiệm</h6>
+
+                                <p class="text-muted mb-0">
+                                    Xe được hỗ trợ vận chuyển về cửa hàng để kiểm tra và sửa chữa.
+                                </p>
+
+                            </label>
+                        </div>
+
                     </div>
+
+                    <span asp-validation-for="HinhThucHoTro" class="text-danger"></span>
 
                 </div>
 
-                <span asp-validation-for="HinhThucHoTro" class="text-danger"></span>
+                <div class="wizard-navigation">
 
-            </div>
+                    <button type="button" class="btn-wizard btn-prev" onclick="prevStep()">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Quay lại
+                    </button>
 
-            <!-- SUBMIT -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-paper-plane me-2"></i>
+                        GỬI YÊU CẦU CỨU HỘ
+                    </button>
 
-                <a href="/KhachHang/Index" class="btn-back">
-                    <i class="fa-solid fa-arrow-left me-2"></i>
-                    Hủy yêu cầu
-                </a>
-
-                <button type="submit" class="btn-submit">
-                    <i class="fa-solid fa-paper-plane me-2"></i>
-                    GỬI YÊU CẦU CỨU HỘ
-                </button>
+                </div>
 
             </div>
 
@@ -1054,7 +1323,8 @@
 
     </main>
 
-    <!-- MODAL ADD VEHICLE -->
+  
+
     <div class="modal fade" id="modalThemPhuongTien" tabindex="-1">
 
         <div class="modal-dialog modal-dialog-centered">
@@ -1163,9 +1433,109 @@
 
     <script>
 
-            // ==========================================
-            // THÊM PHƯƠNG TIỆN
-            // ==========================================
+            
+
+            let currentStep = 1;
+            const totalSteps = 4;
+
+            function hienThiBuoc(step) {
+                currentStep = step;
+
+                document.querySelectorAll(".wizard-step").forEach(function (element) {
+                    element.classList.remove("active");
+                });
+
+                document.querySelector(
+                    `.wizard-step[data-step="${step}"]`
+                ).classList.add("active");
+
+                document.querySelectorAll(".progress-step").forEach(function (element, index) {
+                    element.classList.remove("active", "completed");
+
+                    if (index + 1 < step) {
+                        element.classList.add("completed");
+                    }
+
+                    if (index + 1 === step) {
+                        element.classList.add("active");
+                    }
+                });
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+                if (step === 3) {
+                    setTimeout(function () {
+                        map.invalidateSize();
+                    }, 350);
+                }
+            }
+
+            function kiemTraBuoc(step) {
+
+                if (step === 1) {
+                    const phuongTien = document.getElementById("selectPhuongTien");
+
+                    if (!phuongTien.value) {
+                        alert("Vui lòng chọn phương tiện cần hỗ trợ.");
+                        phuongTien.focus();
+                        return false;
+                    }
+                }
+
+                if (step === 3) {
+                    const diaDiem = document.getElementById("diaDiem");
+                    const viDo = document.getElementById("viDo");
+                    const kinhDo = document.getElementById("kinhDo");
+                    const maCH = document.getElementById("maCH");
+
+                    if (!diaDiem.value.trim()) {
+                        alert("Vui lòng nhập địa chỉ cứu hộ.");
+                        diaDiem.focus();
+                        return false;
+                    }
+
+                    if (!viDo.value || !kinhDo.value) {
+                        alert("Vui lòng chọn vị trí cứu hộ trên bản đồ.");
+                        document.getElementById("map").scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+                        return false;
+                    }
+
+                    if (!maCH.value) {
+                        alert("Vui lòng chọn một cửa hàng cứu hộ.");
+                        document.querySelector(".shop-list").scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            function nextStep() {
+                if (!kiemTraBuoc(currentStep)) {
+                    return;
+                }
+
+                if (currentStep < totalSteps) {
+                    hienThiBuoc(currentStep + 1);
+                }
+            }
+
+            function prevStep() {
+                if (currentStep > 1) {
+                    hienThiBuoc(currentStep - 1);
+                }
+            }
+
+            
 
             const selectPhuongTien = document.getElementById("selectPhuongTien");
             const selectLoaiPT = document.getElementById("themMaLoaiPT");
@@ -1197,6 +1567,7 @@
                         option.textContent = loai.tenLoai;
                         selectLoaiPT.appendChild(option);
                     });
+
                 } catch (error) {
                     hienThongBaoThemXe(error.message, false);
                 }
@@ -1217,6 +1588,7 @@
                 });
 
             btnLuuPhuongTien.addEventListener("click", async function () {
+
                 const maLoaiPT = selectLoaiPT.value;
                 const bienSo = document.getElementById("themBienSo").value.trim();
                 const hangXe = document.getElementById("themHangXe").value.trim();
@@ -1296,10 +1668,7 @@
                 }
             });
 
-
-            // ==========================================
-            // BẢN ĐỒ VÀ VỊ TRÍ
-            // ==========================================
+        
 
             const viDoInput = document.getElementById("viDo");
             const kinhDoInput = document.getElementById("kinhDo");
@@ -1318,25 +1687,17 @@
             let lanTimCuaHang = 0;
             let timeoutTimCuaHang = null;
 
-            // QUAN TRỌNG: Khởi tạo map trước khi tạo layerGroup
             const map = L.map("map").setView(viTriMacDinh, 14);
 
             L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                 attribution: '&copy; OpenStreetMap contributors'
             }).addTo(map);
 
-            // Marker vị trí khách hàng
             const marker = L.marker(viTriMacDinh, {
                 draggable: true
             }).addTo(map);
 
-            // Nhóm chứa các ghim cửa hàng
             const nhomGhimCuaHang = L.layerGroup().addTo(map);
-
-
-            // ==========================================
-            // CHỐNG LỖI HTML
-            // ==========================================
 
             function escapeHtml(value) {
                 return String(value ?? "").replace(/[&<>"']/g, function (char) {
@@ -1350,14 +1711,39 @@
                 });
             }
 
+            function locCuaHangTrung(danhSachGoc) {
+                const danhSach = [];
+                const daCo = new Set();
 
-            // ==========================================
-            // HIỂN THỊ GHIM CỬA HÀNG
-            // ==========================================
+                danhSachGoc.forEach(function (shop) {
+
+                    function chuanHoa(value) {
+                        return String(value || "")
+                            .trim()
+                            .toLowerCase()
+                            .normalize("NFD")
+                            .replace(/[\u0300-\u036f]/g, "")
+                            .replace(/đ/g, "d")
+                            .replace(/[^a-z0-9]/g, "");
+                    }
+
+                    const tenCH = chuanHoa(shop.tenCH);
+                    const diaChi = chuanHoa(shop.diaChi);
+
+                    const khoa = tenCH + "|" + diaChi;
+
+                    if (!tenCH || !diaChi || daCo.has(khoa)) {
+                        return;
+                    }
+
+                    daCo.add(khoa);
+                    danhSach.push(shop);
+                });
+
+                return danhSach;
+            }
 
             function hienThiGhimCuaHang(danhSach) {
-
-                // Xóa ghim cũ
                 nhomGhimCuaHang.clearLayers();
 
                 danhSach.forEach(function (shop, index) {
@@ -1373,31 +1759,30 @@
                         return;
                     }
 
-                    // Ghim cửa hàng gần nhất màu đỏ
                     const mauGhim = index === 0 ? "#e53935" : "#263b55";
 
                     const iconGhim = L.divIcon({
                         className: "",
                         html: `
-                            <div style="
-                                width:36px;
-                                height:36px;
-                                background:${mauGhim};
-                                border:3px solid white;
-                                border-radius:50% 50% 50% 0;
-                                transform:rotate(-45deg);
-                                box-shadow:0 3px 8px rgba(0,0,0,.35);
-                                display:flex;
-                                align-items:center;
-                                justify-content:center;
-                            ">
-                                <i class="fa-solid fa-store" style="
-                                    color:white;
-                                    font-size:14px;
-                                    transform:rotate(45deg);
-                                "></i>
-                            </div>
-                        `,
+                                    <div style="
+                                        width:36px;
+                                        height:36px;
+                                        background:${mauGhim};
+                                        border:3px solid white;
+                                        border-radius:50% 50% 50% 0;
+                                        transform:rotate(-45deg);
+                                        box-shadow:0 3px 8px rgba(0,0,0,.35);
+                                        display:flex;
+                                        align-items:center;
+                                        justify-content:center;
+                                    ">
+                                        <i class="fa-solid fa-store" style="
+                                            color:white;
+                                            font-size:14px;
+                                            transform:rotate(45deg);
+                                        "></i>
+                                    </div>
+                                `,
                         iconSize: [36, 36],
                         iconAnchor: [18, 36],
                         popupAnchor: [0, -36]
@@ -1409,60 +1794,45 @@
                     );
 
                     const popup = `
-                        <div style="min-width:190px;font-family:Inter,sans-serif;">
-                            <div style="font-weight:800;font-size:13px;color:#263445;margin-bottom:7px;">
-                                ${index === 0 ? '⭐ ' : ''}
-                                ${escapeHtml(shop.tenCH || 'Cửa hàng')}
-                            </div>
+                                <div style="min-width:190px;font-family:Inter,sans-serif;">
+                                    <div style="font-weight:800;font-size:13px;color:#263445;margin-bottom:7px;">
+                                        ${index === 0 ? '⭐ ' : ''}
+                                        ${escapeHtml(shop.tenCH || 'Cửa hàng')}
+                                    </div>
 
-                            <div style="font-size:11px;color:#687789;margin-bottom:6px;">
-                                <i class="fa-solid fa-location-dot text-danger"></i>
-                                ${escapeHtml(shop.diaChi || 'Chưa có địa chỉ')}
-                            </div>
+                                    <div style="font-size:11px;color:#687789;margin-bottom:6px;">
+                                        <i class="fa-solid fa-location-dot text-danger"></i>
+                                        ${escapeHtml(shop.diaChi || 'Chưa có địa chỉ')}
+                                    </div>
 
-                            <div style="font-size:11px;color:#e53935;font-weight:700;margin-bottom:6px;">
-                                <i class="fa-solid fa-route"></i>
-                                ${Number(shop.khoangCach || 0).toFixed(2)} km
-                            </div>
+                                    <div style="font-size:11px;color:#e53935;font-weight:700;margin-bottom:6px;">
+                                        <i class="fa-solid fa-route"></i>
+                                        ${Number(shop.khoangCach || 0).toFixed(2)} km
+                                    </div>
 
-                            <div style="font-size:11px;color:#687789;">
-                                <i class="fa-solid fa-phone"></i>
-                                ${escapeHtml(shop.soDienThoai || 'Chưa có số điện thoại')}
-                            </div>
-                        </div>
-                    `;
+                                    <div style="font-size:11px;color:#687789;">
+                                        <i class="fa-solid fa-phone"></i>
+                                        ${escapeHtml(shop.soDienThoai || 'Chưa có số điện thoại')}
+                                    </div>
+                                </div>
+                            `;
 
                     markerCuaHang.bindPopup(popup);
-
-                    // Thêm ghim vào bản đồ
                     markerCuaHang.addTo(nhomGhimCuaHang);
                 });
             }
 
-
-            // ==========================================
-            // CẬP NHẬT VỊ TRÍ KHÁCH HÀNG
-            // ==========================================
-
             function capNhatViTri(lat, lng) {
-
                 marker.setLatLng([lat, lng]);
 
                 viDoInput.value = lat.toFixed(7);
                 kinhDoInput.value = lng.toFixed(7);
 
-                // Xóa lựa chọn cửa hàng cũ
                 maCHInput.value = "";
                 shopSelectedMessage.style.display = "none";
 
-                // Tìm cửa hàng theo vị trí mới
                 timCuaHangGanDay(lat, lng);
             }
-
-
-            // ==========================================
-            // TÌM CỬA HÀNG GẦN VỊ TRÍ
-            // ==========================================
 
             async function timCuaHangGanDay(lat, lng) {
 
@@ -1471,8 +1841,6 @@
                 const lanHienTai = ++lanTimCuaHang;
 
                 shopList.innerHTML = "";
-
-                // Xóa ghim cũ trong lúc tìm kiếm
                 nhomGhimCuaHang.clearLayers();
 
                 shopLoading.style.display = "block";
@@ -1482,17 +1850,14 @@
                 timeoutTimCuaHang = setTimeout(async function () {
 
                     try {
-
                         const url =
                             '@Url.Action("LayCuaHangGanDay", "YeuCauCuuHo")' +
                             `?viDo=${encodeURIComponent(lat)}` +
                             `&kinhDo=${encodeURIComponent(lng)}`;
 
                         const response = await fetch(url);
-
                         const data = await response.json();
 
-                        // Bỏ qua kết quả của vị trí cũ
                         if (lanHienTai !== lanTimCuaHang) {
                             return;
                         }
@@ -1503,27 +1868,25 @@
 
                         shopLoading.style.display = "none";
 
-                        const danhSach = data.danhSach || [];
+                        const danhSachGoc = data.danhSach || [];
+                        const danhSach = locCuaHangTrung(danhSachGoc);
 
                         if (danhSach.length === 0) {
-
                             nhomGhimCuaHang.clearLayers();
 
                             shopList.innerHTML = `
-                                <div class="shop-empty">
-                                    <i class="fa-solid fa-store-slash fa-2x mb-2"></i>
-                                    <div>Không tìm thấy cửa hàng nào có tọa độ hợp lệ.</div>
-                                    <div class="mt-2">Vui lòng thử chọn vị trí khác.</div>
-                                </div>
-                            `;
+                                        <div class="shop-empty">
+                                            <i class="fa-solid fa-store-slash fa-2x mb-2"></i>
+                                            <div>Không tìm thấy cửa hàng nào có tọa độ hợp lệ.</div>
+                                            <div class="mt-2">Vui lòng thử chọn vị trí khác.</div>
+                                        </div>
+                                    `;
 
                             return;
                         }
 
-                        // QUAN TRỌNG: HIỂN THỊ GHIM CỬA HÀNG TRÊN BẢN ĐỒ
                         hienThiGhimCuaHang(danhSach);
 
-                        // Hiển thị danh sách cửa hàng bên dưới bản đồ
                         danhSach.forEach(function (shop, index) {
 
                             const item = document.createElement("div");
@@ -1595,7 +1958,6 @@
                             button.addEventListener("click", function () {
 
                                 document.querySelectorAll(".shop-item").forEach(function (el) {
-
                                     el.classList.remove("selected");
 
                                     const oldButton = el.querySelector(".btn-select-shop");
@@ -1642,15 +2004,8 @@
                 }, 400);
             }
 
-
-            // ==========================================
-            // LẤY ĐỊA CHỈ TỪ TỌA ĐỘ
-            // ==========================================
-
             async function layDiaChi(lat, lng) {
-
                 try {
-
                     const url =
                         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
 
@@ -1669,13 +2024,7 @@
                 }
             }
 
-
-            // ==========================================
-            // NHẤN BẢN ĐỒ
-            // ==========================================
-
             map.on("click", function (e) {
-
                 const lat = e.latlng.lat;
                 const lng = e.latlng.lng;
 
@@ -1683,23 +2032,12 @@
                 layDiaChi(lat, lng);
             });
 
-
-            // ==========================================
-            // KÉO GHIM VỊ TRÍ
-            // ==========================================
-
             marker.on("dragend", function () {
-
                 const position = marker.getLatLng();
 
                 capNhatViTri(position.lat, position.lng);
                 layDiaChi(position.lat, position.lng);
             });
-
-
-            // ==========================================
-            // LẤY VỊ TRÍ GPS
-            // ==========================================
 
             document.getElementById("btnGPS").addEventListener("click", function () {
 
@@ -1746,11 +2084,6 @@
                 );
             });
 
-
-            // ==========================================
-            // TRỞ VỀ VỊ TRÍ MẶC ĐỊNH
-            // ==========================================
-
             document.getElementById("btnDefault").addEventListener("click", function () {
 
                 map.setView(viTriMacDinh, 14);
@@ -1759,10 +2092,7 @@
                 layDiaChi(viTriMacDinh[0], viTriMacDinh[1]);
             });
 
-
-            // ==========================================
-            // GỢI Ý HÌNH THỨC HỖ TRỢ
-            // ==========================================
+          
 
             function capNhatGiaoDienHoTro() {
 
@@ -1774,7 +2104,6 @@
                 document.getElementById("optionCuuHo").classList.remove("selected");
 
                 if (selected) {
-
                     if (selected.value === "SuaTaiCho") {
                         document.getElementById("optionSuaTaiCho").classList.add("selected");
                     } else {
@@ -1823,6 +2152,14 @@
                 capNhatGiaoDienHoTro();
             }
 
+            document.getElementById("chonSuCo").addEventListener("change", function () {
+
+                if (this.value) {
+                    moTaInput.value = this.value;
+                    deXuatHoTro();
+                }
+            });
+
             document.querySelectorAll('input[name="HinhThucHoTro"]')
                 .forEach(input => {
                     input.addEventListener("change", capNhatGiaoDienHoTro);
@@ -1830,53 +2167,30 @@
 
             moTaInput.addEventListener("input", deXuatHoTro);
 
-
-            // ==========================================
-            // KIỂM TRA TRƯỚC KHI GỬI
-            // ==========================================
+        
 
             document.getElementById("formYeuCau")
                 .addEventListener("submit", function (e) {
 
-                    if (!maCHInput.value) {
-
+                    if (!kiemTraBuoc(3)) {
                         e.preventDefault();
-
-                        alert("Vui lòng chọn một cửa hàng cứu hộ trước khi gửi yêu cầu.");
-
-                        document.querySelector(".shop-list").scrollIntoView({
-                            behavior: "smooth",
-                            block: "center"
-                        });
-
+                        hienThiBuoc(3);
                         return;
                     }
 
-                    if (!viDoInput.value || !kinhDoInput.value) {
-
+                    if (!document.querySelector('input[name="HinhThucHoTro"]:checked')) {
                         e.preventDefault();
-
-                        alert("Vui lòng chọn vị trí cứu hộ trên bản đồ.");
-
-                        document.getElementById("map").scrollIntoView({
-                            behavior: "smooth",
-                            block: "center"
-                        });
+                        alert("Vui lòng chọn hình thức hỗ trợ.");
+                        hienThiBuoc(4);
                     }
                 });
 
-
-            // ==========================================
-            // KHỞI TẠO
-            // ==========================================
+       
 
             capNhatViTri(viTriMacDinh[0], viTriMacDinh[1]);
             capNhatGiaoDienHoTro();
 
-            setTimeout(function () {
-                map.invalidateSize();
-            }, 200);
-
+            hienThiBuoc(1);
 
     </script>
 

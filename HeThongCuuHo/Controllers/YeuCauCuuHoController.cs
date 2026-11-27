@@ -34,9 +34,16 @@ namespace HeThongCuuHo.Controllers
             return khachHang?.MaKH;
         }
 
+
         private async Task NapDanhSachPhuongTien(
             TaoYeuCauCuuHoViewModel model, int maKH)
         {
+            model.HoTen = await _context.KhachHang
+                .AsNoTracking()
+                .Where(kh => kh.MaKH == maKH)
+                .Select(kh => kh.HoTen)
+                .FirstOrDefaultAsync();
+
             model.DanhSachPhuongTien = await (
                 from pt in _context.PhuongTien
                 join loai in _context.LoaiPhuongTien
@@ -53,7 +60,7 @@ namespace HeThongCuuHo.Controllers
             ).ToListAsync();
         }
 
-        // Tính khoảng cách giữa hai tọa độ bằng công thức Haversine
+
         private static double TinhKhoangCach(
             double viDo1, double kinhDo1,
             double viDo2, double kinhDo2)
@@ -100,7 +107,6 @@ namespace HeThongCuuHo.Controllers
             return View("~/Views/YeuCauCuuHo/Create.cshtml", model);
         }
 
-        // API lấy danh sách cửa hàng gần vị trí khách hàng
         [HttpGet]
         public async Task<IActionResult> LayCuaHangGanDay(
             double viDo, double kinhDo)
@@ -159,7 +165,6 @@ namespace HeThongCuuHo.Controllers
             });
         }
 
-        // Lấy danh sách loại phương tiện
         [HttpGet]
         public async Task<IActionResult> LayLoaiPhuongTien()
         {
@@ -175,7 +180,6 @@ namespace HeThongCuuHo.Controllers
             return Json(danhSach);
         }
 
-        // Thêm phương tiện mới cho khách hàng
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ThemPhuongTien(
@@ -283,7 +287,6 @@ namespace HeThongCuuHo.Controllers
             });
         }
 
-        // Gửi yêu cầu cứu hộ
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -307,7 +310,6 @@ namespace HeThongCuuHo.Controllers
                 );
             }
 
-            // Kiểm tra cửa hàng được chọn
             var cuaHangHopLe = model.MaCH.HasValue &&
                 await _context.CuaHang.AnyAsync(ch =>
                     ch.MaCH == model.MaCH.Value &&
@@ -418,7 +420,6 @@ namespace HeThongCuuHo.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Lịch sử yêu cầu của khách hàng
         [HttpGet]
         public async Task<IActionResult> Index()
         {

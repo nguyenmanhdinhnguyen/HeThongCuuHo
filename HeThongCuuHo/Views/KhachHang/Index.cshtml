@@ -1,4 +1,5 @@
-﻿@model HeThongCuuHo.Models.KhachHangDashboardViewModel
+﻿
+@model HeThongCuuHo.Models.KhachHangDashboardViewModel
 
 @{
     Layout = null;
@@ -18,544 +19,503 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-            * {
-                box-sizing: border-box;
-            }
+        * {
+            box-sizing: border-box;
+        }
 
-            body {
-                margin: 0;
-                font-family: 'Inter', sans-serif;
-                background: #f5f6fa;
-                color: #263445;
-            }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f5f6fa;
+            color: #263445;
+        }
 
-            /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #182638;
+            color: white;
+            padding: 25px 17px;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 30px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: #e53935;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            line-height: 1.5;
+        }
+
+        .brand-name span {
+            color: #ff5550;
+        }
+
+        .brand-subtitle {
+            color: #8290a1;
+            font-size: 9px;
+            letter-spacing: 1.1px;
+            font-weight: 600;
+        }
+
+        .menu-label {
+            color: #8290a1;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 15px 12px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #bdc7d4;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu-item:hover {
+            background: #293c53;
+            color: white;
+        }
+
+        .menu-item.active {
+            background: #e53935;
+            color: white;
+        }
+
+        .menu-item i {
+            width: 19px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 22px;
+            left: 17px;
+            right: 17px;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            padding: 13px 14px;
+            background: transparent;
+            border: 0;
+            border-radius: 5px;
+            color: #bdc7d4;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            transition: .2s;
+        }
+
+        .logout-btn:hover {
+            background: #293c53;
+            color: #ff5550;
+        }
+
+        .logout-btn i {
+            width: 19px;
+            text-align: center;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 30px 35px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            color: #182638;
+        }
+
+        .page-subtitle {
+            color: #8994a3;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 6px;
+            border: 1px solid #edf0f4;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: #fff0ef;
+            color: #e53935;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .user-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #263445;
+        }
+
+        .user-role {
+            font-size: 10px;
+            color: #929ba8;
+            margin-top: 3px;
+        }
+
+        .welcome {
+            background: linear-gradient(115deg, #e53935, #bd2525);
+            border-radius: 8px;
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 15px rgba(229, 57, 53, .12);
+        }
+
+        .welcome::after {
+            content: "\f0d1";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 55px;
+            top: 15px;
+            font-size: 120px;
+            color: rgba(255,255,255,.09);
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            color: #ffe1e0;
+            font-size: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rescue-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+            color: #e53935;
+            padding: 11px 17px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            transition: .2s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rescue-btn:hover {
+            background: #fff0ef;
+            color: #bd2525;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #263445;
+            margin-bottom: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #edf0f4;
+            height: 100%;
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-bottom: 13px;
+        }
+
+        .stat-number {
+            font-size: 23px;
+            font-weight: 800;
+            color: #182638;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #929ba8;
+            margin-top: 5px;
+        }
+
+        .vehicle-list {
+            background: white;
+            border: 1px solid #edf0f4;
+            border-radius: 7px;
+            overflow: visible;
+        }
+
+        .vehicle-card {
+            padding: 16px 19px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #edf0f4;
+            transition: .2s;
+        }
+
+        .vehicle-card:last-child {
+            border-bottom: none;
+        }
+
+        .vehicle-card:hover {
+            background: #fafbfc;
+        }
+
+        .vehicle-icon {
+            width: 42px;
+            height: 42px;
+            background: #edf3fa;
+            color: #345b82;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .vehicle-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: #263445;
+        }
+
+        .vehicle-detail {
+            font-size: 10px;
+            color: #929ba8;
+            margin-top: 5px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #e5e9f0;
+            background: white;
+            color: #64748b;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s;
+        }
+
+        .action-btn:hover,
+        .action-btn[aria-expanded="true"] {
+            background: #ffe8e7;
+            color: #e53935;
+            border-color: #ffc9c6;
+        }
+
+        .dropdown-menu {
+            border: 1px solid #edf0f4;
+            border-radius: 6px;
+            padding: 7px;
+            min-width: 190px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.10);
+        }
+
+        .dropdown-item {
+            font-size: 12px;
+            padding: 10px 12px;
+            border-radius: 5px;
+        }
+
+        .dropdown-item i {
+            width: 18px;
+        }
+
+        .dropdown-item:hover {
+            background: #f5f6fa;
+        }
+
+        .empty-state {
+            padding: 35px 15px;
+            text-align: center;
+            color: #929ba8;
+            font-size: 12px;
+        }
+
+        .empty-state i {
+            color: #c4ccd6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #a0a8b3;
+            font-size: 10px;
+            padding: 25px 0 5px;
+        }
+
+        @@media (max-width: 900px) {
             .sidebar {
-                width: 260px;
-                height: 100vh;
-                position: fixed;
-                top: 0;
-                left: 0;
-                background: #182638;
-                color: white;
-                padding: 25px 17px;
-                z-index: 1000;
+                width: 70px;
+                padding: 20px 9px;
             }
 
             .brand {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 5px 10px 30px;
-            }
-
-            .brand-icon {
-                width: 43px;
-                height: 43px;
-                background: #e53935;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
                 justify-content: center;
-                font-size: 20px;
-                flex-shrink: 0;
+                padding: 5px 0 30px;
             }
 
-            .brand-name {
-                font-size: 15px;
-                font-weight: 800;
-                letter-spacing: .3px;
-                line-height: 1.5;
-            }
-
-                .brand-name span {
-                    color: #ff5550;
-                }
-
-            .brand-subtitle {
-                color: #8290a1;
-                font-size: 9px;
-                letter-spacing: 1.1px;
-                font-weight: 600;
-            }
-
-            .menu-label {
-                color: #8290a1;
-                font-size: 10px;
-                font-weight: 700;
-                margin: 15px 12px 10px;
-                letter-spacing: 1px;
+            .brand-name,
+            .brand-subtitle,
+            .menu-label,
+            .menu-item span,
+            .logout-btn span,
+            .sidebar-bottom {
+                display: none;
             }
 
             .menu-item {
-                display: flex;
-                align-items: center;
-                gap: 13px;
-                padding: 13px 14px;
-                color: #bdc7d4;
-                text-decoration: none;
-                border-radius: 9px;
-                margin-bottom: 5px;
-                font-size: 12px;
-                font-weight: 600;
-                transition: .2s;
+                justify-content: center;
+                padding: 14px 5px;
             }
 
-                .menu-item:hover {
-                    background: #293c53;
-                    color: white;
-                }
-
-                .menu-item.active {
-                    background: #e53935;
-                    color: white;
-                    box-shadow: 0 4px 12px rgba(229, 57, 53, .2);
-                }
-
-                .menu-item i {
-                    width: 19px;
-                    text-align: center;
-                    font-size: 14px;
-                }
-
-            .sidebar-bottom {
-                position: absolute;
-                bottom: 22px;
-                left: 17px;
-                right: 17px;
+            .menu-item i {
+                font-size: 17px;
             }
 
-            .logout-btn {
-                display: flex;
-                align-items: center;
-                gap: 13px;
-                width: 100%;
-                padding: 13px 14px;
-                background: transparent;
-                border: 0;
-                border-radius: 9px;
-                color: #bdc7d4;
-                font-family: inherit;
-                font-size: 12px;
-                font-weight: 600;
-                text-align: left;
-                transition: .2s;
-            }
-
-                .logout-btn:hover {
-                    background: #293c53;
-                    color: #ff5550;
-                }
-
-                .logout-btn i {
-                    width: 19px;
-                    text-align: center;
-                }
-
-            /* MAIN */
             .main {
-                margin-left: 260px;
-                padding: 30px 35px;
-                min-height: 100vh;
+                margin-left: 70px;
+                padding: 22px;
+            }
+        }
+
+        @@media (max-width: 600px) {
+            .main {
+                padding: 15px;
             }
 
             .topbar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 28px;
-                gap: 15px;
+                align-items: flex-start;
+                gap: 10px;
             }
 
             .page-title {
-                font-size: 23px;
-                font-weight: 800;
-                margin: 0;
-                color: #182638;
+                font-size: 19px;
             }
 
             .page-subtitle {
-                color: #8994a3;
-                font-size: 12px;
-                margin-top: 5px;
+                font-size: 10px;
+            }
+
+            .welcome {
+                padding: 23px;
+            }
+
+            .welcome h2 {
+                font-size: 19px;
+            }
+
+            .welcome p {
+                max-width: 85%;
+            }
+
+            .welcome::after {
+                right: 15px;
+                top: 35px;
+                font-size: 75px;
             }
 
             .user-info {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                background: white;
-                padding: 9px 15px;
-                border-radius: 12px;
-                border: 1px solid #edf0f4;
-                box-shadow: 0 3px 12px rgba(0,0,0,.025);
+                padding: 7px;
             }
 
-            .avatar {
-                width: 38px;
-                height: 38px;
-                background: #fff0ef;
-                color: #e53935;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
+            .user-info .user-text {
+                display: none;
             }
 
-            .user-name {
-                font-size: 12px;
-                font-weight: 700;
-                color: #263445;
-            }
-
-            .user-role {
-                font-size: 10px;
-                color: #929ba8;
-                margin-top: 3px;
-            }
-
-            /* WELCOME */
-            .welcome {
-                background: linear-gradient(115deg, #e53935, #bd2525);
-                border-radius: 16px;
-                padding: 32px;
-                color: white;
-                position: relative;
-                overflow: hidden;
-                margin-bottom: 28px;
-                box-shadow: 0 8px 22px rgba(229, 57, 53, .13);
-            }
-
-                .welcome::after {
-                    content: "\f0d1";
-                    font-family: "Font Awesome 6 Free";
-                    font-weight: 900;
-                    position: absolute;
-                    right: 55px;
-                    top: 15px;
-                    font-size: 125px;
-                    color: rgba(255,255,255,.09);
-                }
-
-                .welcome h2 {
-                    font-size: 23px;
-                    font-weight: 800;
-                    margin-bottom: 10px;
-                    position: relative;
-                    z-index: 1;
-                }
-
-                .welcome p {
-                    color: #ffe1e0;
-                    font-size: 12px;
-                    margin-bottom: 22px;
-                    position: relative;
-                    z-index: 1;
-                }
-
-            .rescue-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 9px;
-                background: white;
-                color: #e53935;
-                padding: 12px 19px;
-                border-radius: 8px;
-                text-decoration: none;
-                font-size: 11px;
-                font-weight: 800;
-                transition: .2s;
-                position: relative;
-                z-index: 1;
-            }
-
-                .rescue-btn:hover {
-                    background: #fff0ef;
-                    color: #bd2525;
-                    transform: translateY(-2px);
-                }
-
-            /* SECTION */
-            .section-title {
-                font-size: 15px;
-                font-weight: 800;
-                color: #263445;
-                margin-bottom: 16px;
-            }
-
-            /* STATISTICS */
-            .stat-card {
-                background: white;
-                padding: 21px;
-                border-radius: 13px;
-                border: 1px solid #edf0f4;
-                box-shadow: 0 3px 12px rgba(0,0,0,.025);
-                height: 100%;
-                transition: .2s;
-            }
-
-                .stat-card:hover {
-                    transform: translateY(-3px);
-                    box-shadow: 0 7px 18px rgba(0,0,0,.05);
-                }
-
-            .stat-icon {
-                width: 43px;
-                height: 43px;
-                border-radius: 11px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 17px;
-                margin-bottom: 15px;
-            }
-
-            .stat-number {
-                font-size: 24px;
-                font-weight: 800;
-                color: #182638;
-                overflow-wrap: anywhere;
-            }
-
-            .stat-label {
-                font-size: 11px;
-                color: #929ba8;
-                margin-top: 5px;
-            }
-
-            /* SERVICES */
-            .service-card {
-                background: white;
-                border: 1px solid #edf0f4;
-                border-radius: 13px;
-                padding: 23px;
-                height: 100%;
-                box-shadow: 0 3px 12px rgba(0,0,0,.025);
-                transition: .2s;
-            }
-
-                .service-card:hover {
-                    transform: translateY(-4px);
-                    box-shadow: 0 8px 22px rgba(0,0,0,.055);
-                }
-
-            .service-icon {
-                width: 47px;
-                height: 47px;
-                background: #fff0ef;
-                color: #e53935;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 20px;
-                margin-bottom: 17px;
-            }
-
-            .service-card h6 {
-                font-size: 13px;
-                font-weight: 800;
-                margin-bottom: 8px;
-                color: #263445;
-            }
-
-            .service-card p {
-                color: #929ba8;
-                font-size: 11px;
-                line-height: 1.8;
-                margin: 0;
-            }
-
-            /* VEHICLES */
             .vehicle-card {
-                background: white;
-                padding: 17px;
-                border: 1px solid #edf0f4;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                gap: 15px;
-                margin-bottom: 10px;
-                box-shadow: 0 3px 12px rgba(0,0,0,.025);
-                transition: .2s;
+                flex-wrap: wrap;
             }
 
-                .vehicle-card:hover {
-                    border-color: #f3c5c3;
-                    transform: translateY(-2px);
-                }
-
-            .vehicle-icon {
-                width: 45px;
-                height: 45px;
-                background: #edf3fa;
-                color: #345b82;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 11px;
-                font-size: 19px;
-                flex-shrink: 0;
-            }
-
-            .vehicle-name {
-                font-size: 12px;
-                font-weight: 800;
-                color: #263445;
-            }
-
-            .vehicle-detail {
-                font-size: 10px;
-                color: #929ba8;
-                margin-top: 5px;
-            }
-
-            .vehicle-status {
+            .vehicle-card .dropdown {
                 margin-left: auto;
-                padding: 6px 11px;
-                border-radius: 20px;
-                font-size: 10px;
-                font-weight: 700;
-                white-space: nowrap;
-                flex-shrink: 0;
             }
-
-            .status-delivered {
-                background: #e8f8ef;
-                color: #239653;
-            }
-
-            .status-repair {
-                background: #fff4df;
-                color: #d58a12;
-            }
-
-            .status-pending {
-                background: #eaf3ff;
-                color: #3478c7;
-            }
-
-            .status-ready {
-                background: #e5f5f5;
-                color: #168080;
-            }
-
-            .empty-state {
-                text-align: center;
-                padding: 35px 15px;
-                background: white;
-                border: 1px solid #edf0f4;
-                border-radius: 12px;
-                color: #929ba8;
-                font-size: 12px;
-            }
-
-                .empty-state i {
-                    color: #c4ccd6;
-                }
-
-            /* FOOTER */
-            .footer {
-                text-align: center;
-                color: #a0a8b3;
-                font-size: 10px;
-                padding: 25px 0 5px;
-            }
-
-            /* RESPONSIVE */
-            @@media (max-width: 900px) {
-                .sidebar {
-                    width: 70px;
-                    padding: 20px 9px;
-                }
-
-                .brand {
-                    justify-content: center;
-                    padding: 5px 0 30px;
-                }
-
-                .brand-name,
-                .brand-subtitle,
-                .menu-label,
-                .menu-item span,
-                .logout-btn span,
-                .sidebar-bottom {
-                    display: none;
-                }
-
-                .menu-item {
-                    justify-content: center;
-                    padding: 14px 5px;
-                }
-
-                    .menu-item i {
-                        font-size: 17px;
-                    }
-
-                .main {
-                    margin-left: 70px;
-                    padding: 22px;
-                }
-            }
-
-            @@media (max-width: 600px) {
-                .main {
-                    padding: 15px;
-                }
-
-                .topbar {
-                    align-items: flex-start;
-                    gap: 10px;
-                }
-
-                .page-title {
-                    font-size: 19px;
-                }
-
-                .page-subtitle {
-                    font-size: 10px;
-                }
-
-                .welcome {
-                    padding: 23px;
-                }
-
-                    .welcome h2 {
-                        font-size: 19px;
-                    }
-
-                    .welcome p {
-                        max-width: 85%;
-                    }
-
-                    .welcome::after {
-                        right: 15px;
-                        top: 35px;
-                        font-size: 75px;
-                    }
-
-                .user-info {
-                    padding: 7px;
-                }
-
-                    .user-info .user-text {
-                        display: none;
-                    }
-
-                .vehicle-card {
-                    flex-wrap: wrap;
-                }
-
-                .vehicle-status {
-                    margin-left: 60px;
-                }
-            }
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="brand">
@@ -617,10 +577,26 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main">
 
-        <!-- TOPBAR -->
+        @if (TempData["ThongBao"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fa-solid fa-circle-check me-2"></i>
+                @TempData["ThongBao"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Loi"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fa-solid fa-circle-exclamation me-2"></i>
+                @TempData["Loi"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
         <div class="topbar">
 
             <div>
@@ -643,7 +619,6 @@
 
         </div>
 
-        <!-- WELCOME BANNER -->
         <section class="welcome">
 
             <h2>Xin chào, @Model.HoTen!</h2>
@@ -660,7 +635,6 @@
 
         </section>
 
-        <!-- ACCOUNT STATISTICS -->
         <h5 class="section-title">Tổng quan tài khoản</h5>
 
         <div class="row g-3 mb-4">
@@ -722,59 +696,6 @@
 
         </div>
 
-        <!-- SERVICES -->
-        <h5 class="section-title">Dịch vụ hỗ trợ</h5>
-
-        <div class="row g-3 mb-4">
-
-            <div class="col-md-4">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fa-solid fa-truck-fast"></i>
-                    </div>
-
-                    <h6>Cứu hộ xe</h6>
-
-                    <p>
-                        Gửi yêu cầu cứu hộ khi xe gặp sự cố
-                        trên đường.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                    </div>
-
-                    <h6>Sửa chữa phương tiện</h6>
-
-                    <p>
-                        Kết nối với các cửa hàng sửa chữa
-                        phù hợp tại Nha Trang.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fa-solid fa-location-dot"></i>
-                    </div>
-
-                    <h6>Theo dõi cứu hộ</h6>
-
-                    <p>
-                        Theo dõi trạng thái và quá trình
-                        hỗ trợ phương tiện.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- VEHICLES -->
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="section-title mb-0">Phương tiện của tôi</h5>
 
@@ -788,70 +709,100 @@
             </a>
         </div>
 
-        @if (Model.DanhSachPhuongTien != null && Model.DanhSachPhuongTien.Any())
-        {
-            foreach (var xe in Model.DanhSachPhuongTien)
+        <div class="vehicle-list">
+
+            @if (Model.DanhSachPhuongTien != null && Model.DanhSachPhuongTien.Any())
             {
-                var trangThai = string.IsNullOrWhiteSpace(xe.TrangThai)
-                    ? "Sẵn sàng"
-                    : xe.TrangThai;
-
-                string statusClass = trangThai switch
+                foreach (var xe in Model.DanhSachPhuongTien)
                 {
-                    "Đã giao" => "status-delivered",
-                    "Đang sửa chữa" => "status-repair",
-                    "Chờ xử lý" => "status-pending",
-                    "Sẵn sàng" => "status-ready",
-                    _ => "status-pending"
-                };
+                    <div class="vehicle-card">
 
-                <div class="vehicle-card">
+                        <div class="vehicle-icon">
+                            @if (xe.TenLoai != null &&
+                                 xe.TenLoai.Contains("máy", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <i class="fa-solid fa-motorcycle"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-car"></i>
+                            }
+                        </div>
 
-                    <div class="vehicle-icon">
-                        @if (xe.TenLoai != null &&
-                             xe.TenLoai.Contains("máy", StringComparison.OrdinalIgnoreCase))
-                        {
-                            <i class="fa-solid fa-motorcycle"></i>
-                        }
-                        else
-                        {
-                            <i class="fa-solid fa-car"></i>
-                        }
+                        <div>
+                            <div class="vehicle-name">
+                                @xe.BienSo
+                            </div>
+
+                            <div class="vehicle-detail">
+                                @xe.HangXe @xe.DongXe
+                                <span class="mx-1">|</span>
+                                @xe.TenLoai
+                            </div>
+                        </div>
+
+                        <div class="dropdown ms-auto">
+                            <button class="action-btn"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    title="Thao tác phương tiện">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+
+                            
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/PhuongTien/Edit/@xe.MaPT">
+                                        <i class="fa-solid fa-pen-to-square me-2 text-primary"></i>
+                                        Chỉnh sửa
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <form asp-controller="PhuongTien"
+                                          asp-action="Delete"
+                                          asp-route-id="@xe.MaPT"
+                                          method="post"
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa phương tiện này không?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="dropdown-item text-danger">
+                                            <i class="fa-solid fa-trash me-2"></i>
+                                            Xóa phương tiện
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="fa-solid fa-car-side fa-2x mb-3"></i>
+
+                    <div class="fw-bold mb-2">
+                        Bạn chưa đăng ký phương tiện nào
                     </div>
 
                     <div>
-                        <div class="vehicle-name">
-                            @xe.BienSo
-                        </div>
-
-                        <div class="vehicle-detail">
-                            @xe.HangXe @xe.DongXe
-                            <span class="mx-1">|</span>
-                            @xe.TenLoai
-                        </div>
+                        Hãy thêm phương tiện để sử dụng dịch vụ cứu hộ thuận tiện hơn.
                     </div>
-
-                    <span class="vehicle-status @statusClass">
-                        @trangThai
-                    </span>
-
                 </div>
             }
-        }
-        else
-        {
-            <div class="empty-state">
-                <i class="fa-solid fa-car-side fa-2x mb-3"></i>
 
-                <div class="fw-bold mb-2">
-                    Bạn chưa đăng ký phương tiện nào
-                </div>
-
-                <div>
-                    Hãy thêm phương tiện để sử dụng dịch vụ cứu hộ thuận tiện hơn.
-                </div>
-            </div>
-        }
+        </div>
 
         <div class="footer">
             © 2026 NHA TRANG RESCUE. ALL RIGHTS RESERVED.

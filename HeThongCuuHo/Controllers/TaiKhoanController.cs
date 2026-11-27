@@ -68,9 +68,6 @@ namespace HeThongCuuHo.Controllers
                 case "KhachHang":
                     return RedirectToAction("Index", "KhachHang");
 
-                case "NhanVien":
-                    return RedirectToAction("Index", "NhanVien");
-
                 case "ChuCuaHang":
                     return RedirectToAction("Index", "QuanLyCuaHang");
 

@@ -24,7 +24,7 @@
                 margin: 0;
                 min-height: 100vh;
                 background: #f5f6fa;
-                color: #252b36;
+                color: #263445;
                 font-family: 'Inter', sans-serif;
                 font-size: 13px;
             }
@@ -36,13 +36,12 @@
                 gap: 24px;
             }
 
-            /* LEFT PANEL */
             .left-panel {
                 position: relative;
                 width: 55%;
                 min-height: calc(100vh - 48px);
                 overflow: hidden;
-                border-radius: 16px;
+                border-radius: 8px;
                 background: #182638;
             }
 
@@ -68,34 +67,35 @@
                 left: 35px;
                 display: flex;
                 align-items: center;
-                gap: 11px;
+                gap: 12px;
                 color: white;
                 z-index: 2;
             }
 
             .brand-icon {
-                width: 42px;
-                height: 42px;
+                width: 43px;
+                height: 43px;
                 background: #e53935;
-                border-radius: 10px;
+                border-radius: 7px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 19px;
+                font-size: 20px;
+                flex-shrink: 0;
             }
 
             .brand-name {
                 font-size: 15px;
                 font-weight: 800;
                 letter-spacing: .3px;
-                line-height: 1.4;
+                line-height: 1.5;
             }
 
                 .brand-name span {
                     display: block;
-                    font-size: 9px;
                     color: #aab7c8;
-                    letter-spacing: 1.5px;
+                    font-size: 9px;
+                    letter-spacing: 1.1px;
                     font-weight: 600;
                 }
 
@@ -114,7 +114,7 @@
                 gap: 8px;
                 padding: 8px 13px;
                 margin-bottom: 20px;
-                border-radius: 7px;
+                border-radius: 5px;
                 background: rgba(255,255,255,.15);
                 border: 1px solid rgba(255,255,255,.2);
                 font-size: 10px;
@@ -138,7 +138,6 @@
                 margin: 0;
             }
 
-            /* RIGHT PANEL */
             .right-panel {
                 flex: 1;
                 display: flex;
@@ -155,8 +154,8 @@
             .form-icon {
                 width: 55px;
                 height: 55px;
-                border-radius: 13px;
-                background: #fdebea;
+                border-radius: 7px;
+                background: #ffe8e7;
                 color: #e53935;
                 display: flex;
                 align-items: center;
@@ -178,14 +177,14 @@
             }
 
             .form-heading h2 {
-                color: #252b36;
+                color: #182638;
                 font-size: 27px;
                 font-weight: 800;
                 margin-bottom: 10px;
             }
 
             .form-heading p {
-                color: #929baa;
+                color: #929ba8;
                 font-size: 12px;
                 line-height: 1.8;
                 margin: 0;
@@ -202,20 +201,21 @@
                 position: relative;
             }
 
-                .input-wrapper i {
+                .input-wrapper > i {
                     position: absolute;
                     left: 15px;
                     top: 50%;
                     transform: translateY(-50%);
                     color: #929baa;
                     font-size: 13px;
+                    z-index: 2;
                 }
 
             .form-control {
                 height: 49px;
                 padding: 12px 15px 12px 42px;
                 border: 1px solid #edf0f4;
-                border-radius: 9px;
+                border-radius: 5px;
                 background: white;
                 font-size: 12px;
                 box-shadow: 0 3px 12px rgba(0,0,0,.025);
@@ -241,6 +241,7 @@
                 font-size: 10px;
                 font-weight: 700;
                 cursor: pointer;
+                z-index: 2;
             }
 
                 .toggle-password:hover {
@@ -252,7 +253,7 @@
                 height: 49px;
                 margin-top: 12px;
                 border: none;
-                border-radius: 9px;
+                border-radius: 5px;
                 background: #e53935;
                 color: white;
                 font-size: 12px;
@@ -270,7 +271,7 @@
             .register-link {
                 margin-top: 22px;
                 text-align: center;
-                color: #929baa;
+                color: #929ba8;
                 font-size: 11px;
             }
 
@@ -287,19 +288,18 @@
                     }
 
             .alert {
-                border-radius: 9px;
+                border-radius: 5px;
                 font-size: 12px;
                 padding: 12px 14px;
             }
 
             .login-footer {
                 margin-top: 45px;
-                color: #a0a8b4;
+                color: #a0a8b3;
                 text-align: center;
                 font-size: 10px;
             }
 
-            /* RESPONSIVE */
             @@media (max-width: 900px) {
                 .login-container {
                     padding: 15px;
@@ -350,7 +350,6 @@
 
     <div class="login-container">
 
-        <!-- LEFT PANEL -->
         <div class="left-panel">
 
             <img src="/img/paintless-dent-repair%20(1).jpeg"
@@ -365,8 +364,8 @@
                 </div>
 
                 <div class="brand-name">
-                    NHA TRANG RESCUE
-                    <span>GARAGE MANAGEMENT</span>
+                    NHA TRANG <span>RESCUE</span>
+                    <span>ADMIN MANAGEMENT</span>
                 </div>
 
             </div>
@@ -390,7 +389,6 @@
 
         </div>
 
-        <!-- RIGHT PANEL -->
         <div class="right-panel">
 
             <div class="login-form">

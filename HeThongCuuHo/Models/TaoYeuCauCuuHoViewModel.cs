@@ -28,6 +28,8 @@ namespace HeThongCuuHo.Models
         [Required]
         public string HinhThucHoTro { get; set; } = "CuuHoVeTiem";
 
+        public string? HoTen { get; set; }
+
         public List<SelectListItem> DanhSachPhuongTien { get; set; } = new();
     }
 
@@ -41,6 +43,7 @@ namespace HeThongCuuHo.Models
         public string? HinhThucHoTro { get; set; }
         public string? MucDoUuTien { get; set; }
         public string? TrangThai { get; set; }
+        public string? HoTen { get; set; }
         public DateTime? ThoiGianYeuCau { get; set; }
     }
 }
