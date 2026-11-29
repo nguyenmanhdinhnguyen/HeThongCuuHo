@@ -2,12 +2,25 @@
 
 @{
     Layout = null;
-    ViewData["Title"] = "Quản lý yêu cầu";
+    ViewData["Title"] = "Quản lý yêu cầu cứu hộ";
 
-    var tongCuuHo = Model.DanhSachCuuHo.Count;
-    var tongSuaChua = Model.DanhSachSuaChua.Count;
-    var dangCho = Model.DanhSachCuuHo.Count(x =>
-        x.TrangThai == "Chờ tiếp nhận");
+    int tongCuuHo = Model.DanhSachCuuHo.Count;
+    int tongSuaChua = Model.DanhSachSuaChua.Count;
+    int dangCho = Model.DanhSachCuuHo.Count(x => x.TrangThai == "Chờ tiếp nhận");
+
+    string GetStatusClass(string? status)
+    {
+        return status switch
+        {
+            "Chờ tiếp nhận" => "status-waiting",
+            "Đã tiếp nhận" => "status-accepted",
+            "Đang cứu hộ" => "status-processing",
+            "Đã hoàn thành" => "status-completed",
+            "Hoàn thành" => "status-completed",
+            "Đã hủy" => "status-cancelled",
+            _ => "status-waiting"
+        };
+    }
 }
 
 <!DOCTYPE html>
@@ -16,7 +29,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Quản lý yêu cầu | NHA TRANG RESCUE</title>
+    <title>Yêu cầu cứu hộ | NHA TRANG RESCUE</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
@@ -110,7 +123,11 @@
                     font-size: 14px;
                 }
 
-                .menu-item:hover,
+                .menu-item:hover {
+                    background: #293c53;
+                    color: white;
+                }
+
                 .menu-item.active {
                     background: #e53935;
                     color: white;
@@ -141,6 +158,7 @@
                 font-size: 23px;
                 font-weight: 800;
                 margin: 0;
+                color: #252b36;
             }
 
             .page-subtitle {
@@ -149,64 +167,78 @@
                 margin-top: 6px;
             }
 
-            .user-info {
+            .profile {
                 display: flex;
                 align-items: center;
                 gap: 11px;
+                background: white;
+                padding: 9px 15px;
+                border: 1px solid #edf0f4;
+                border-radius: 11px;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
             }
 
-            .user-avatar {
-                width: 42px;
-                height: 42px;
+            .avatar {
+                width: 40px;
+                height: 40px;
                 border-radius: 50%;
                 background: #fde8e7;
                 color: #e53935;
                 display: flex;
-                justify-content: center;
                 align-items: center;
-                font-size: 17px;
+                justify-content: center;
+                font-size: 16px;
             }
 
-            .user-name {
+            .profile-name {
                 font-size: 12px;
                 font-weight: 700;
             }
 
-            .user-role {
+            .profile-role {
                 font-size: 10px;
                 color: #929baa;
                 margin-top: 3px;
             }
 
-            .welcome-banner {
+            .welcome {
                 background: linear-gradient(110deg, #e53935, #bd2525);
                 border-radius: 15px;
-                padding: 27px 30px;
+                padding: 28px 30px;
                 color: white;
                 margin-bottom: 25px;
                 position: relative;
                 overflow: hidden;
             }
 
-                .welcome-banner h2 {
+                .welcome h2 {
                     font-size: 20px;
                     font-weight: 800;
                     margin-bottom: 8px;
                 }
 
-                .welcome-banner p {
+                .welcome p {
                     margin: 0;
                     font-size: 12px;
                     color: rgba(255,255,255,.85);
                 }
 
-            .welcome-icon {
-                position: absolute;
-                right: 35px;
-                top: 50%;
-                transform: translateY(-50%);
-                font-size: 75px;
-                opacity: .14;
+                .welcome::after {
+                    content: "\f0f1";
+                    font-family: "Font Awesome 6 Free";
+                    font-weight: 900;
+                    position: absolute;
+                    right: 45px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    font-size: 85px;
+                    color: rgba(255,255,255,.13);
+                }
+
+            .section-heading {
+                font-size: 15px;
+                font-weight: 800;
+                margin: 0;
             }
 
             .stat-card {
@@ -215,7 +247,14 @@
                 border-radius: 13px;
                 padding: 22px;
                 height: 100%;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
+                transition: .2s;
             }
+
+                .stat-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 8px 22px rgba(0,0,0,.06);
+                }
 
             .stat-top {
                 display: flex;
@@ -258,6 +297,7 @@
                 font-size: 27px;
                 font-weight: 800;
                 margin-top: 12px;
+                color: #252b36;
             }
 
             .stat-description {
@@ -266,19 +306,13 @@
                 margin-top: 4px;
             }
 
-         
             .content-card {
                 background: white;
                 border: 1px solid #edf0f4;
                 border-radius: 13px;
                 padding: 23px;
                 margin-top: 22px;
-            }
-
-            .section-heading {
-                font-size: 15px;
-                font-weight: 800;
-                margin: 0;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
             }
 
             .section-description {
@@ -288,15 +322,16 @@
             }
 
             .section-icon {
-                width: 37px;
-                height: 37px;
+                width: 42px;
+                height: 42px;
                 background: #fdebea;
                 color: #e53935;
-                border-radius: 10px;
+                border-radius: 11px;
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                font-size: 15px;
+                font-size: 16px;
+                flex-shrink: 0;
             }
 
             .table {
@@ -343,7 +378,6 @@
                 margin-top: 4px;
             }
 
-       
             .status-badge {
                 display: inline-block;
                 padding: 6px 10px;
@@ -360,9 +394,14 @@
                 color: #c78319;
             }
 
-            .status-processing {
+            .status-accepted {
                 background: #eaf2ff;
                 color: #2878dc;
+            }
+
+            .status-processing {
+                background: #f0eaff;
+                color: #8055c7;
             }
 
             .status-completed {
@@ -375,7 +414,49 @@
                 color: #d93632;
             }
 
-      
+            .status-select {
+                min-width: 145px;
+                padding: 7px 28px 7px 10px;
+                border: 1px solid #e5e9ef;
+                border-radius: 8px;
+                font-family: 'Inter', sans-serif;
+                font-size: 10px;
+                font-weight: 700;
+                cursor: pointer;
+                outline: none;
+                transition: .2s;
+            }
+
+                .status-select:focus {
+                    border-color: #e53935;
+                    box-shadow: 0 0 0 3px rgba(229, 57, 53, .1);
+                }
+
+                .status-select.status-waiting {
+                    background-color: #fff4df;
+                    color: #c78319;
+                }
+
+                .status-select.status-accepted {
+                    background-color: #eaf2ff;
+                    color: #2878dc;
+                }
+
+                .status-select.status-processing {
+                    background-color: #f0eaff;
+                    color: #8055c7;
+                }
+
+                .status-select.status-completed {
+                    background-color: #e6f7ed;
+                    color: #219653;
+                }
+
+                .status-select.status-cancelled {
+                    background-color: #fdebea;
+                    color: #d93632;
+                }
+
             .empty-state {
                 text-align: center;
                 padding: 45px 15px !important;
@@ -392,7 +473,6 @@
                     font-size: 12px;
                 }
 
-         
             @@media(max-width: 1100px) {
                 .main {
                     padding: 25px 20px;
@@ -440,21 +520,29 @@
                     font-size: 18px;
                 }
 
-                .welcome-banner {
+                .welcome {
                     padding: 22px;
                 }
 
-                .welcome-icon {
-                    right: 15px;
-                    font-size: 50px;
+                    .welcome h2 {
+                        font-size: 17px;
+                    }
+
+                    .welcome::after {
+                        right: 12px;
+                        font-size: 55px;
+                    }
+
+                .profile-text {
+                    display: none;
                 }
 
                 .content-card {
                     padding: 15px;
                 }
 
-                .user-info > div:last-child {
-                    display: none;
+                .stat-card {
+                    padding: 17px;
                 }
             }
     </style>
@@ -462,7 +550,6 @@
 
 <body>
 
-    
     <aside class="sidebar">
 
         <div class="brand">
@@ -493,11 +580,6 @@
             <span>Đơn sửa chữa</span>
         </a>
 
-        <a href="/QuanLyCuaHang/NhanVien" class="menu-item">
-            <i class="fa-solid fa-users"></i>
-            <span>Nhân viên</span>
-        </a>
-
         <a href="/QuanLyCuaHang/DichVu" class="menu-item">
             <i class="fa-solid fa-list-check"></i>
             <span>Quản lý dịch vụ</span>
@@ -512,10 +594,7 @@
 
         <div class="menu-title">TÀI KHOẢN</div>
 
-        <form asp-controller="TaiKhoan"
-              asp-action="DangXuat"
-              method="post">
-
+        <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
             @Html.AntiForgeryToken()
 
             <button type="submit" class="menu-item logout-btn">
@@ -526,52 +605,45 @@
 
     </aside>
 
-
     <main class="main">
 
-    
         <div class="topbar">
 
             <div>
-                <h1 class="page-title">Quản lý yêu cầu</h1>
+                <h1 class="page-title">Yêu cầu cứu hộ</h1>
                 <div class="page-subtitle">
-                    Theo dõi yêu cầu cứu hộ và đơn sửa chữa của cửa hàng
+                    Theo dõi và cập nhật tiến độ các yêu cầu cứu hộ của khách hàng
                 </div>
             </div>
 
-            <div class="user-info">
-                <div class="user-avatar">
-                    <i class="fa-solid fa-user-tie"></i>
+            <div class="profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-shop"></i>
                 </div>
 
-                <div>
-                    <div class="user-name">Chủ cửa hàng</div>
-                    <div class="user-role">@Model.TenCuaHang</div>
+                <div class="profile-text">
+                    <div class="profile-name">@Model.TenCuaHang</div>
+                    <div class="profile-role">Chủ cửa hàng</div>
                 </div>
             </div>
 
         </div>
 
- 
-        <div class="welcome-banner">
-
-            <h2>Quản lý hoạt động cửa hàng</h2>
+        <section class="welcome">
+            <h2>Quản lý yêu cầu cứu hộ</h2>
 
             <p>
-                Xin chào! Theo dõi các yêu cầu cứu hộ và đơn sửa chữa
-                được gửi đến @Model.TenCuaHang.
+                Theo dõi các yêu cầu cứu hộ được gửi đến @Model.TenCuaHang
+                và cập nhật trạng thái xử lý.
             </p>
+        </section>
 
-            <i class="fa-solid fa-screwdriver-wrench welcome-icon"></i>
+        <h5 class="section-heading mb-3">Thống kê yêu cầu</h5>
 
-        </div>
-
-     
         <div class="row g-3">
 
             <div class="col-md-4">
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <div class="stat-label">TỔNG YÊU CẦU CỨU HỘ</div>
 
@@ -583,15 +655,13 @@
                     <div class="stat-number">@tongCuuHo</div>
 
                     <div class="stat-description">
-                        Yêu cầu cứu hộ khách hàng
+                        Tổng số yêu cầu cứu hộ
                     </div>
-
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <div class="stat-label">ĐƠN SỬA CHỮA</div>
 
@@ -605,13 +675,11 @@
                     <div class="stat-description">
                         Đơn sửa chữa thuộc cửa hàng
                     </div>
-
                 </div>
             </div>
 
             <div class="col-md-4">
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <div class="stat-label">CHỜ TIẾP NHẬN</div>
 
@@ -623,15 +691,13 @@
                     <div class="stat-number">@dangCho</div>
 
                     <div class="stat-description">
-                        Yêu cầu đang chờ xử lý
+                        Yêu cầu đang chờ cửa hàng tiếp nhận
                     </div>
-
                 </div>
             </div>
 
         </div>
 
-    
         <div class="content-card">
 
             <div class="d-flex align-items-center gap-3">
@@ -649,6 +715,22 @@
                 </div>
 
             </div>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <div class="alert alert-success mt-3 mb-0">
+                    <i class="fa-solid fa-circle-check me-2"></i>
+                    @TempData["ThongBao"]
+                </div>
+            }
+
+            @if (TempData["ThongBaoLoi"] != null)
+            {
+                <div class="alert alert-danger mt-3 mb-0">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>
+                    @TempData["ThongBaoLoi"]
+                </div>
+            }
 
             <div class="table-responsive">
 
@@ -672,14 +754,10 @@
                         {
                             foreach (var item in Model.DanhSachCuuHo)
                             {
-                                var statusClass =
-                                    item.TrangThai == "Chờ tiếp nhận" ? "status-waiting" :
-                                    item.TrangThai == "Đã hoàn thành" ? "status-completed" :
-                                    item.TrangThai == "Đã hủy" ? "status-cancelled" :
-                                    "status-processing";
+                                var trangThai = item.TrangThai ?? "Chờ tiếp nhận";
+                                var statusClass = GetStatusClass(trangThai);
 
                                 <tr>
-
                                     <td>
                                         <div class="table-strong">
                                             #YC-@item.MaYC
@@ -721,11 +799,47 @@
                                     </td>
 
                                     <td>
-                                        <span class="status-badge @statusClass">
-                                            @(item.TrangThai ?? "Chưa xác định")
-                                        </span>
-                                    </td>
+                                        <form asp-controller="QuanLyCuaHang"
+                                              asp-action="CapNhatTrangThaiCuuHo"
+                                              method="post"
+                                              class="m-0">
 
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="maYC" value="@item.MaYC" />
+
+                                            <select name="trangThai"
+                                                    class="status-select @statusClass"
+                                                    onchange="this.form.submit()">
+
+                                                <option value="Chờ tiếp nhận"
+                                                        selected="@(trangThai == "Chờ tiếp nhận")">
+                                                    Chờ tiếp nhận
+                                                </option>
+
+                                                <option value="Đã tiếp nhận"
+                                                        selected="@(trangThai == "Đã tiếp nhận")">
+                                                    Đã tiếp nhận
+                                                </option>
+
+                                                <option value="Đang cứu hộ"
+                                                        selected="@(trangThai == "Đang cứu hộ")">
+                                                    Đang cứu hộ
+                                                </option>
+
+                                                <option value="Đã hoàn thành"
+                                                        selected="@(trangThai == "Đã hoàn thành")">
+                                                    Đã hoàn thành
+                                                </option>
+
+                                                <option value="Đã hủy"
+                                                        selected="@(trangThai == "Đã hủy")">
+                                                    Đã hủy
+                                                </option>
+
+                                            </select>
+                                        </form>
+                                    </td>
                                 </tr>
 
                                 @if (!string.IsNullOrWhiteSpace(item.MoTaSuCo))
@@ -759,7 +873,6 @@
 
         </div>
 
-   
         <div class="content-card">
 
             <div class="d-flex align-items-center gap-3">
@@ -800,14 +913,9 @@
                         {
                             foreach (var item in Model.DanhSachSuaChua)
                             {
-                                var statusClass =
-                                    item.TrangThai == "Hoàn thành" ? "status-completed" :
-                                    item.TrangThai == "Đã hủy" ? "status-cancelled" :
-                                    item.TrangThai == "Chờ tiếp nhận" ? "status-waiting" :
-                                    "status-processing";
+                                var statusClass = GetStatusClass(item.TrangThai);
 
                                 <tr>
-
                                     <td>
                                         <div class="table-strong">
                                             #SC-@item.MaDon
@@ -851,7 +959,6 @@
                                             @(item.TrangThai ?? "Chưa xác định")
                                         </span>
                                     </td>
-
                                 </tr>
                             }
                         }

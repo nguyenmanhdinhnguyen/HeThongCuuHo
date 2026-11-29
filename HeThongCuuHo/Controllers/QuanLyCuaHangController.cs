@@ -18,17 +18,12 @@ namespace HeThongCuuHo.Controllers
             _context = context;
         }
 
-        // TRANG CHỦ CHỦ CỬA HÀNG
         public async Task<IActionResult> Index()
         {
-            var maTKClaim = User.FindFirstValue(
-                ClaimTypes.NameIdentifier
-            );
+            var maTKClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (!int.TryParse(maTKClaim, out int maTK))
-            {
                 return RedirectToAction("DangNhap", "TaiKhoan");
-            }
 
             var thongTin = await (
                 from chu in _context.ChuCuaHang
@@ -45,54 +40,36 @@ namespace HeThongCuuHo.Controllers
             ).FirstOrDefaultAsync();
 
             if (thongTin == null)
-            {
                 return NotFound("Không tìm thấy cửa hàng của tài khoản này.");
-            }
 
             return View(thongTin);
         }
 
-        // QUẢN LÝ YÊU CẦU CỨU HỘ VÀ ĐƠN SỬA CHỮA
         public async Task<IActionResult> YeuCauCuuHo()
         {
-            var maTKClaim = User.FindFirstValue(
-                ClaimTypes.NameIdentifier
-            );
+            var maTKClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (!int.TryParse(maTKClaim, out int maTK))
-            {
                 return RedirectToAction("DangNhap", "TaiKhoan");
-            }
 
-            // Lấy cửa hàng của tài khoản đang đăng nhập
             var chuCuaHang = await _context.ChuCuaHang
                 .FirstOrDefaultAsync(x => x.MaTK == maTK);
 
             if (chuCuaHang == null)
-            {
                 return NotFound("Không tìm thấy thông tin chủ cửa hàng.");
-            }
 
             int maCH = chuCuaHang.MaCH;
 
-            // Lấy thông tin cửa hàng
             var cuaHang = await _context.CuaHang
                 .FirstOrDefaultAsync(x => x.MaCH == maCH);
 
             if (cuaHang == null)
-            {
                 return NotFound("Không tìm thấy cửa hàng.");
-            }
 
             var model = new QuanLyYeuCauCuaHangViewModel
             {
                 TenCuaHang = cuaHang.TenCH
             };
-
-            // ==========================================
-            // 1. LẤY YÊU CẦU CỨU HỘ
-            // CHỈ LẤY YÊU CẦU KHÁCH ĐÃ CHỌN CỬA HÀNG NÀY
-            // ==========================================
 
             model.DanhSachCuuHo = await (
                 from yc in _context.YeuCauCuuHo
@@ -102,11 +79,8 @@ namespace HeThongCuuHo.Controllers
                     on yc.MaPT equals pt.MaPT
                 join loai in _context.LoaiPhuongTien
                     on pt.MaLoaiPT equals loai.MaLoaiPT
-
                 where yc.MaCH == maCH
-
                 orderby yc.ThoiGianYeuCau descending
-
                 select new YeuCauCuuHoCuaHangItem
                 {
                     MaYC = yc.MaYC,
@@ -123,11 +97,6 @@ namespace HeThongCuuHo.Controllers
                 }
             ).ToListAsync();
 
-            // ==========================================
-            // 2. LẤY ĐƠN SỬA CHỮA
-            // CHỈ LẤY ĐƠN THUỘC CỬA HÀNG ĐANG ĐĂNG NHẬP
-            // ==========================================
-
             model.DanhSachSuaChua = await (
                 from don in _context.DonSuaChua
                 join kh in _context.KhachHang
@@ -136,11 +105,8 @@ namespace HeThongCuuHo.Controllers
                     on don.MaPT equals pt.MaPT
                 join loai in _context.LoaiPhuongTien
                     on pt.MaLoaiPT equals loai.MaLoaiPT
-
                 where don.MaCH == maCH
-
                 orderby don.NgayTiepNhan descending
-
                 select new DonSuaChuaCuaHangItem
                 {
                     MaDon = don.MaDon,
@@ -156,6 +122,53 @@ namespace HeThongCuuHo.Controllers
             ).ToListAsync();
 
             return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CapNhatTrangThaiCuuHo(int maYC, string trangThai)
+        {
+            var maTKClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(maTKClaim, out int maTK))
+                return RedirectToAction("DangNhap", "TaiKhoan");
+
+            var chuCuaHang = await _context.ChuCuaHang
+                .FirstOrDefaultAsync(x => x.MaTK == maTK);
+
+            if (chuCuaHang == null)
+                return NotFound("Không tìm thấy thông tin chủ cửa hàng.");
+
+            var cacTrangThaiHopLe = new[]
+{
+    "Chờ tiếp nhận",
+    "Đã tiếp nhận",
+    "Đang cứu hộ",
+    "Đã hoàn thành",
+    "Đã hủy"
+};
+
+            if (!cacTrangThaiHopLe.Contains(trangThai))
+            {
+                TempData["ThongBaoLoi"] = "Trạng thái không hợp lệ.";
+                return RedirectToAction(nameof(YeuCauCuuHo));
+            }
+
+            var yeuCau = await _context.YeuCauCuuHo
+                .FirstOrDefaultAsync(x =>
+                    x.MaYC == maYC &&
+                    x.MaCH == chuCuaHang.MaCH);
+
+            if (yeuCau == null)
+                return NotFound("Không tìm thấy yêu cầu cứu hộ thuộc cửa hàng này.");
+
+            yeuCau.TrangThai = trangThai;
+
+            await _context.SaveChangesAsync();
+
+            TempData["ThongBao"] = "Cập nhật trạng thái yêu cầu cứu hộ thành công.";
+
+            return RedirectToAction(nameof(YeuCauCuuHo));
         }
     }
 }

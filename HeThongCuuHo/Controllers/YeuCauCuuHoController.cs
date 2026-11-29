@@ -428,6 +428,11 @@ namespace HeThongCuuHo.Controllers
             if (maKH == null)
                 return RedirectToAction("DangNhap", "TaiKhoan");
 
+            ViewBag.HoTen = await _context.KhachHang
+                .Where(kh => kh.MaKH == maKH.Value)
+                .Select(kh => kh.HoTen)
+                .FirstOrDefaultAsync();
+
             var danhSach = await (
                 from yc in _context.YeuCauCuuHo
                 join pt in _context.PhuongTien
