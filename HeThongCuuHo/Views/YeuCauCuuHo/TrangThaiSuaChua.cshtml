@@ -1,0 +1,569 @@
+﻿@model List<HeThongCuuHo.Models.TrangThaiSuaChuaViewModel>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Trạng thái sửa chữa";
+
+    string hoTen = ViewBag.HoTen ?? "Khách hàng";
+
+    string GetStatusClass(string? status)
+    {
+        return status switch
+        {
+            "Đang sửa chữa" => "status-processing",
+            "Sẵn sàng nhận" => "status-ready",
+            "Đã nhận" => "status-done",
+            _ => "status-processing"
+        };
+    }
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHA TRANG RESCUE | Trạng thái sửa chữa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: 'Inter', sans-serif;
+                background: #f5f6fa;
+                color: #263445;
+                font-size: 13px;
+            }
+
+            .sidebar {
+                width: 260px;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: 0;
+                background: #182638;
+                color: white;
+                padding: 25px 17px;
+                z-index: 1000;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 5px 10px 30px;
+            }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                background: #e53935;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                flex-shrink: 0;
+            }
+
+            .brand-name {
+                font-size: 15px;
+                font-weight: 800;
+                letter-spacing: .3px;
+                line-height: 1.5;
+            }
+
+                .brand-name span {
+                    color: #ff5550;
+                }
+
+            .brand-subtitle {
+                color: #8290a1;
+                font-size: 9px;
+                letter-spacing: 1.1px;
+                font-weight: 600;
+            }
+
+            .menu-label {
+                color: #8290a1;
+                font-size: 10px;
+                font-weight: 700;
+                margin: 15px 12px 10px;
+                letter-spacing: 1px;
+            }
+
+            .menu-item {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                padding: 13px 14px;
+                color: #bdc7d4;
+                text-decoration: none;
+                border-radius: 7px;
+                margin-bottom: 5px;
+                font-size: 12px;
+                font-weight: 600;
+                transition: .2s;
+            }
+
+                .menu-item:hover {
+                    background: #293c53;
+                    color: white;
+                }
+
+                .menu-item.active {
+                    background: #e53935;
+                    color: white;
+                }
+
+                .menu-item i {
+                    width: 19px;
+                    text-align: center;
+                    font-size: 14px;
+                }
+
+            .sidebar-bottom {
+                position: absolute;
+                bottom: 22px;
+                left: 17px;
+                right: 17px;
+            }
+
+            .logout-btn {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                width: 100%;
+                padding: 13px 14px;
+                background: transparent;
+                border: 0;
+                border-radius: 7px;
+                color: #bdc7d4;
+                font-family: inherit;
+                font-size: 12px;
+                font-weight: 600;
+                text-align: left;
+                transition: .2s;
+                cursor: pointer;
+            }
+
+                .logout-btn:hover {
+                    background: #293c53;
+                    color: #ff5550;
+                }
+
+                .logout-btn i {
+                    width: 19px;
+                    text-align: center;
+                }
+
+            .main {
+                margin-left: 260px;
+                padding: 30px 35px;
+                min-height: 100vh;
+            }
+
+            .topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 28px;
+                gap: 15px;
+            }
+
+            .page-title {
+                font-size: 23px;
+                font-weight: 800;
+                margin: 0;
+                color: #182638;
+            }
+
+            .page-subtitle {
+                color: #8994a3;
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: white;
+                padding: 9px 16px;
+                border-radius: 11px;
+                border: 1px solid #edf0f4;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
+            }
+
+            .avatar {
+                width: 38px;
+                height: 38px;
+                background: #fff0ef;
+                color: #e53935;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                font-size: 15px;
+            }
+
+            .user-name {
+                font-size: 12px;
+                font-weight: 700;
+                color: #263445;
+            }
+
+            .user-role {
+                font-size: 10px;
+                color: #929ba8;
+                margin-top: 3px;
+            }
+
+            .info-banner {
+                background: white;
+                border: 1px solid #edf0f4;
+                border-left: 4px solid #e53935;
+                border-radius: 10px;
+                padding: 16px 18px;
+                margin-bottom: 22px;
+                color: #647184;
+            }
+
+            .card-custom {
+                background: white;
+                border: 1px solid #edf0f4;
+                border-radius: 14px;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
+                margin-bottom: 25px;
+                overflow: hidden;
+            }
+
+            .card-header-custom {
+                padding: 20px 24px;
+                border-bottom: 1px solid #edf0f4;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #fafbfc;
+            }
+
+            .table-custom {
+                margin: 0;
+            }
+
+                .table-custom th {
+                    background: #f8f9fa;
+                    color: #5c6878;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    font-size: 11px;
+                    letter-spacing: .5px;
+                    padding: 14px 18px;
+                    border-bottom: 1px solid #edf0f4;
+                    white-space: nowrap;
+                }
+
+                .table-custom td {
+                    padding: 16px 18px;
+                    vertical-align: middle;
+                    color: #263445;
+                    border-bottom: 1px solid #edf0f4;
+                    font-weight: 500;
+                }
+
+            .status-badge {
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 11px;
+                font-weight: 700;
+                display: inline-block;
+                white-space: nowrap;
+            }
+
+            .status-processing {
+                background: #e0f2fe;
+                color: #0369a1;
+            }
+
+            .status-ready {
+                background: #fef7e0;
+                color: #a15c00;
+            }
+
+            .status-done {
+                background: #e6f4ea;
+                color: #137333;
+            }
+
+            .btn-payment {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                background: #e53935;
+                color: white;
+                padding: 8px 13px;
+                border-radius: 7px;
+                text-decoration: none;
+                font-size: 11px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+                .btn-payment:hover {
+                    background: #c92e2a;
+                    color: white;
+                }
+
+            .no-payment {
+                color: #9aa3af;
+                font-size: 11px;
+            }
+
+            .footer {
+                text-align: center;
+                color: #a0a8b3;
+                font-size: 11px;
+                padding: 30px 0 10px;
+            }
+
+            @@media (max-width: 900px) {
+                .sidebar {
+                    width: 70px;
+                    padding: 20px 9px;
+                }
+
+                .brand {
+                    justify-content: center;
+                    padding: 5px 0 30px;
+                }
+
+                .brand-name,
+                .brand-subtitle,
+                .menu-label,
+                .menu-item span,
+                .logout-btn span,
+                .sidebar-bottom {
+                    display: none;
+                }
+
+                .menu-item {
+                    justify-content: center;
+                    padding: 14px 5px;
+                }
+
+                    .menu-item i {
+                        font-size: 17px;
+                    }
+
+                .main {
+                    margin-left: 70px;
+                    padding: 22px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast text-white"></i>
+            </div>
+
+            <div>
+                <div class="brand-name">NHA TRANG <span>RESCUE</span></div>
+                <div class="brand-subtitle">CUSTOMER PORTAL</div>
+            </div>
+        </div>
+
+        <div class="menu-label">KHÁCH HÀNG</div>
+
+        <a href="/KhachHang/Index" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Trang chủ</span>
+        </a>
+
+        <a href="/YeuCauCuuHo/Create" class="menu-item">
+            <i class="fa-solid fa-truck-medical"></i>
+            <span>Yêu cầu cứu hộ</span>
+        </a>
+
+        <a href="/YeuCauCuuHo/Index" class="menu-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Lịch sử cứu hộ</span>
+        </a>
+
+        <a href="/YeuCauCuuHo/TrangThaiSuaChua" class="menu-item active">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Trạng thái sửa chữa</span>
+        </a>
+
+        <a href="/KhachHang/PhuongTien" class="menu-item">
+            <i class="fa-solid fa-car"></i>
+            <span>Phương tiện của tôi</span>
+        </a>
+
+        <div class="menu-label mt-4">TÀI KHOẢN</div>
+
+        <a href="/TaiKhoan/ThongTin" class="menu-item">
+            <i class="fa-solid fa-user"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">Trạng thái sửa chữa</h1>
+                <div class="page-subtitle">
+                    Theo dõi tiến độ sửa chữa phương tiện tại cửa hàng
+                </div>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <div class="user-name">@hoTen</div>
+                    <div class="user-role">Khách hàng</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <i class="fa-solid fa-circle-info text-danger me-2"></i>
+            Trạng thái được đồng bộ trực tiếp từ cập nhật của chủ cửa hàng.
+            Danh sách tự động làm mới sau mỗi 30 giây.
+        </div>
+
+        <div class="card card-custom">
+            <div class="card-header-custom">
+                <h5 class="mb-0 fw-bold" style="font-size:14px;">
+                    <i class="fa-solid fa-screwdriver-wrench me-2 text-danger"></i>
+                    Danh sách đơn sửa chữa
+                </h5>
+
+                <span class="text-muted" style="font-size:11px;">
+                    Tổng: @(Model?.Count ?? 0) đơn
+                </span>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Phương tiện</th>
+                                <th>Cửa hàng</th>
+                                <th>Ngày tiếp nhận</th>
+                                <th>Ngày hoàn thành</th>
+                                <th>Trạng thái</th>
+                                <th>Thanh toán</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model == null || Model.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center py-5 text-muted">
+                                        <i class="fa-solid fa-folder-open fa-3x mb-2 d-block text-secondary opacity-50"></i>
+                                        Hiện chưa có đơn sửa chữa nào.
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <strong>#@item.MaDon</strong>
+                                        </td>
+
+                                        <td>
+                                            <span class="badge bg-light text-dark border">
+                                                @item.BienSo
+                                            </span>
+                                            <small class="d-block text-muted">
+                                                @item.TenPhuongTien
+                                            </small>
+                                        </td>
+
+                                        <td>
+                                            @(string.IsNullOrWhiteSpace(item.TenCuaHang) ? "—" : item.TenCuaHang)
+                                        </td>
+
+                                        <td>
+                                            @(item.NgayTiepNhan?.ToString("dd/MM/yyyy HH:mm") ?? "—")
+                                        </td>
+
+                                        <td>
+                                            @(item.NgayHoanThanh?.ToString("dd/MM/yyyy HH:mm") ?? "—")
+                                        </td>
+
+                                        <td>
+                                            <span class="status-badge @GetStatusClass(item.TrangThai)">
+                                                @item.TrangThai
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            @if (item.MaHD.HasValue)
+                                            {
+                                                <a asp-controller="YeuCauCuuHo"
+                                                   asp-action="XemHoaDon"
+                                                   asp-route-maHD="@item.MaHD.Value"
+                                                   class="btn-payment">
+                                                    <i class="fa-solid fa-credit-card"></i>
+                                                    Thanh toán
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="no-payment">Chưa có hóa đơn</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 NHA TRANG RESCUE. ALL RIGHTS RESERVED.
+        </div>
+    </main>
+
+    <script>
+            setInterval(function () {
+                if (!document.hidden) {
+                    window.location.reload();
+                }
+            }, 30000);
+    </script>
+</body>
+</html>

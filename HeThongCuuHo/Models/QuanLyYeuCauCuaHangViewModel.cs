@@ -1,4 +1,5 @@
-﻿namespace HeThongCuuHo.Models
+﻿
+namespace HeThongCuuHo.Models
 {
     public class QuanLyYeuCauCuaHangViewModel
     {
@@ -26,7 +27,8 @@
 
     public class DonSuaChuaCuaHangItem
     {
-        public int MaDon { get; set; }
+        public int? MaDon { get; set; }
+        public int? MaYC { get; set; }
         public string TenKhachHang { get; set; } = "";
         public string SoDienThoai { get; set; } = "";
         public string BienSo { get; set; } = "";

@@ -5,19 +5,17 @@
     ViewData["Title"] = "Quản lý yêu cầu cứu hộ";
 
     int tongCuuHo = Model.DanhSachCuuHo.Count;
-    int tongSuaChua = Model.DanhSachSuaChua.Count;
     int dangCho = Model.DanhSachCuuHo.Count(x => x.TrangThai == "Chờ tiếp nhận");
+    int dangCuuHo = Model.DanhSachCuuHo.Count(x => x.TrangThai == "Đang cứu hộ");
+    int daMangVeTiem = Model.DanhSachCuuHo.Count(x => x.TrangThai == "Đã mang về tiệm");
 
     string GetStatusClass(string? status)
     {
         return status switch
         {
             "Chờ tiếp nhận" => "status-waiting",
-            "Đã tiếp nhận" => "status-accepted",
             "Đang cứu hộ" => "status-processing",
-            "Đã hoàn thành" => "status-completed",
-            "Hoàn thành" => "status-completed",
-            "Đã hủy" => "status-cancelled",
+            "Đã mang về tiệm" => "status-accepted",
             _ => "status-waiting"
         };
     }
@@ -293,6 +291,11 @@
                 background: #fff4df;
             }
 
+            .icon-green {
+                color: #219653;
+                background: #e6f7ed;
+            }
+
             .stat-number {
                 font-size: 27px;
                 font-weight: 800;
@@ -378,42 +381,6 @@
                 margin-top: 4px;
             }
 
-            .status-badge {
-                display: inline-block;
-                padding: 6px 10px;
-                border-radius: 20px;
-                font-size: 10px;
-                font-weight: 700;
-                white-space: nowrap;
-                background: #eef2f7;
-                color: #64748b;
-            }
-
-            .status-waiting {
-                background: #fff4df;
-                color: #c78319;
-            }
-
-            .status-accepted {
-                background: #eaf2ff;
-                color: #2878dc;
-            }
-
-            .status-processing {
-                background: #f0eaff;
-                color: #8055c7;
-            }
-
-            .status-completed {
-                background: #e6f7ed;
-                color: #219653;
-            }
-
-            .status-cancelled {
-                background: #fdebea;
-                color: #d93632;
-            }
-
             .status-select {
                 min-width: 145px;
                 padding: 7px 28px 7px 10px;
@@ -432,30 +399,20 @@
                     box-shadow: 0 0 0 3px rgba(229, 57, 53, .1);
                 }
 
-                .status-select.status-waiting {
-                    background-color: #fff4df;
-                    color: #c78319;
-                }
+            .status-waiting {
+                background-color: #fff4df;
+                color: #c78319;
+            }
 
-                .status-select.status-accepted {
-                    background-color: #eaf2ff;
-                    color: #2878dc;
-                }
+            .status-accepted {
+                background-color: #eaf2ff;
+                color: #2878dc;
+            }
 
-                .status-select.status-processing {
-                    background-color: #f0eaff;
-                    color: #8055c7;
-                }
-
-                .status-select.status-completed {
-                    background-color: #e6f7ed;
-                    color: #219653;
-                }
-
-                .status-select.status-cancelled {
-                    background-color: #fdebea;
-                    color: #d93632;
-                }
+            .status-processing {
+                background-color: #f0eaff;
+                color: #8055c7;
+            }
 
             .empty-state {
                 text-align: center;
@@ -575,14 +532,14 @@
             <span>Yêu cầu cứu hộ</span>
         </a>
 
-        <a href="/QuanLyCuaHang/DonSuaChua" class="menu-item">
-            <i class="fa-solid fa-screwdriver-wrench"></i>
-            <span>Đơn sửa chữa</span>
-        </a>
-
         <a href="/QuanLyCuaHang/DichVu" class="menu-item">
             <i class="fa-solid fa-list-check"></i>
             <span>Quản lý dịch vụ</span>
+        </a>
+
+        <a href="/QuanLyCuaHang/HoaDon" class="menu-item">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>Quản lý hóa đơn</span>
         </a>
 
         <div class="menu-title">CỬA HÀNG</div>
@@ -638,7 +595,7 @@
             </p>
         </section>
 
-        <h5 class="section-heading mb-3">Thống kê yêu cầu</h5>
+        <h5 class="section-heading mb-3">Thống kê yêu cầu cứu hộ</h5>
 
         <div class="row g-3">
 
@@ -663,24 +620,6 @@
             <div class="col-md-4">
                 <div class="stat-card">
                     <div class="stat-top">
-                        <div class="stat-label">ĐƠN SỬA CHỮA</div>
-
-                        <div class="stat-icon icon-blue">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
-                        </div>
-                    </div>
-
-                    <div class="stat-number">@tongSuaChua</div>
-
-                    <div class="stat-description">
-                        Đơn sửa chữa thuộc cửa hàng
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="stat-card">
-                    <div class="stat-top">
                         <div class="stat-label">CHỜ TIẾP NHẬN</div>
 
                         <div class="stat-icon icon-orange">
@@ -696,23 +635,49 @@
                 </div>
             </div>
 
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-label">ĐANG CỨU HỘ</div>
+
+                        <div class="stat-icon icon-blue">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-number">@dangCuuHo</div>
+
+                    <div class="stat-description">
+                        Yêu cầu đang được xử lý cứu hộ
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <div class="content-card">
 
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
 
-                <div class="section-icon">
-                    <i class="fa-solid fa-truck-medical"></i>
-                </div>
+                <div class="d-flex align-items-center gap-3">
 
-                <div>
-                    <h5 class="section-heading">Danh sách yêu cầu cứu hộ</h5>
-
-                    <div class="section-description">
-                        Các yêu cầu cứu hộ được gửi từ khách hàng
+                    <div class="section-icon">
+                        <i class="fa-solid fa-truck-medical"></i>
                     </div>
+
+                    <div>
+                        <h5 class="section-heading">Danh sách yêu cầu cứu hộ</h5>
+
+                        <div class="section-description">
+                            Các yêu cầu cứu hộ được gửi từ khách hàng
+                        </div>
+                    </div>
+
                 </div>
+
+                <a href="javascript:location.reload();" class="btn btn-sm btn-outline-danger" title="Làm mới danh sách">
+                    <i class="fa-solid fa-rotate me-1"></i> Làm mới
+                </a>
 
             </div>
 
@@ -817,24 +782,14 @@
                                                     Chờ tiếp nhận
                                                 </option>
 
-                                                <option value="Đã tiếp nhận"
-                                                        selected="@(trangThai == "Đã tiếp nhận")">
-                                                    Đã tiếp nhận
-                                                </option>
-
                                                 <option value="Đang cứu hộ"
                                                         selected="@(trangThai == "Đang cứu hộ")">
                                                     Đang cứu hộ
                                                 </option>
 
-                                                <option value="Đã hoàn thành"
-                                                        selected="@(trangThai == "Đã hoàn thành")">
-                                                    Đã hoàn thành
-                                                </option>
-
-                                                <option value="Đã hủy"
-                                                        selected="@(trangThai == "Đã hủy")">
-                                                    Đã hủy
+                                                <option value="Đã mang về tiệm"
+                                                        selected="@(trangThai == "Đã mang về tiệm")">
+                                                    Đã mang về tiệm
                                                 </option>
 
                                             </select>
@@ -873,118 +828,17 @@
 
         </div>
 
-        <div class="content-card">
-
-            <div class="d-flex align-items-center gap-3">
-
-                <div class="section-icon">
-                    <i class="fa-solid fa-screwdriver-wrench"></i>
-                </div>
-
-                <div>
-                    <h5 class="section-heading">Danh sách đơn sửa chữa</h5>
-
-                    <div class="section-description">
-                        Các đơn sửa chữa thuộc cửa hàng của bạn
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="table-responsive">
-
-                <table class="table">
-
-                    <thead>
-                        <tr>
-                            <th>Mã đơn</th>
-                            <th>Khách hàng</th>
-                            <th>Phương tiện</th>
-                            <th>Ngày tiếp nhận</th>
-                            <th>Ngày hoàn thành</th>
-                            <th>Tổng tiền</th>
-                            <th>Trạng thái</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @if (Model.DanhSachSuaChua.Any())
-                        {
-                            foreach (var item in Model.DanhSachSuaChua)
-                            {
-                                var statusClass = GetStatusClass(item.TrangThai);
-
-                                <tr>
-                                    <td>
-                                        <div class="table-strong">
-                                            #SC-@item.MaDon
-                                        </div>
-                                    </td>
-
-                                    <td>
-                                        <div class="table-strong">
-                                            @item.TenKhachHang
-                                        </div>
-                                        <div class="table-muted">
-                                            @item.SoDienThoai
-                                        </div>
-                                    </td>
-
-                                    <td>
-                                        <div class="table-strong">
-                                            @item.BienSo
-                                        </div>
-                                        <div class="table-muted">
-                                            @item.TenPhuongTien
-                                        </div>
-                                    </td>
-
-                                    <td style="white-space:nowrap">
-                                        @(item.NgayTiepNhan?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa tiếp nhận")
-                                    </td>
-
-                                    <td style="white-space:nowrap">
-                                        @(item.NgayHoanThanh?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa hoàn thành")
-                                    </td>
-
-                                    <td>
-                                        <div class="table-strong">
-                                            @(item.TongTien?.ToString("N0") ?? "Chưa có") đ
-                                        </div>
-                                    </td>
-
-                                    <td>
-                                        <span class="status-badge @statusClass">
-                                            @(item.TrangThai ?? "Chưa xác định")
-                                        </span>
-                                    </td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="7" class="empty-state">
-                                    <i class="fa-solid fa-file-circle-xmark d-block"></i>
-                                    <div>Hiện chưa có đơn sửa chữa nào.</div>
-                                </td>
-                            </tr>
-                        }
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
         <div class="text-center mt-4 mb-2" style="color:#a0a8b4;font-size:10px;">
             NHA TRANG RESCUE © 2026
         </div>
 
     </main>
+
+    <script>
+            setTimeout(function () {
+                location.reload();
+            }, 30000);
+    </script>
 
 </body>
 </html>

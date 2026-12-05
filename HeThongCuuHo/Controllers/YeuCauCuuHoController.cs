@@ -421,7 +421,7 @@ namespace HeThongCuuHo.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? trangThai, string? tuKhoa)
         {
             var maKH = await LayMaKhachHang();
 
@@ -433,10 +433,13 @@ namespace HeThongCuuHo.Controllers
                 .Select(kh => kh.HoTen)
                 .FirstOrDefaultAsync();
 
-            var danhSach = await (
+            var query =
                 from yc in _context.YeuCauCuuHo
                 join pt in _context.PhuongTien
                     on yc.MaPT equals pt.MaPT
+                join hd in _context.HoaDon
+                    on yc.MaYC equals hd.MaYC into hoaDonGroup
+                from hd in hoaDonGroup.DefaultIfEmpty()
                 where yc.MaKH == maKH.Value
                 orderby yc.ThoiGianYeuCau descending
                 select new YeuCauCuuHoLichSuViewModel
@@ -450,11 +453,102 @@ namespace HeThongCuuHo.Controllers
                     HinhThucHoTro = yc.HinhThucHoTro,
                     MucDoUuTien = yc.MucDoUuTien,
                     TrangThai = yc.TrangThai,
-                    ThoiGianYeuCau = yc.ThoiGianYeuCau
+                    ThoiGianYeuCau = yc.ThoiGianYeuCau,
+                    MaHD = hd != null ? (int?)hd.MaHD : null,
+                    CoHoaDon = hd != null
+                };
+
+            if (!string.IsNullOrEmpty(trangThai))
+            {
+                query = query.Where(x => x.TrangThai == trangThai);
+            }
+
+            if (!string.IsNullOrEmpty(tuKhoa))
+            {
+                tuKhoa = tuKhoa.Trim();
+
+                query = query.Where(x =>
+                    x.BienSo.Contains(tuKhoa) ||
+                    x.DiaDiem.Contains(tuKhoa) ||
+                    (x.MoTaSuCo != null && x.MoTaSuCo.Contains(tuKhoa)) ||
+                    x.MaYC.ToString().Contains(tuKhoa));
+            }
+
+            var danhSach = await query.ToListAsync();
+
+            ViewBag.TrangThaiFilter = trangThai;
+            ViewBag.TuKhoa = tuKhoa;
+
+            return View(danhSach);
+        }
+        [HttpGet]
+        public async Task<IActionResult> TrangThaiSuaChua()
+        {
+            var maKH = await LayMaKhachHang();
+
+            if (maKH == null)
+                return RedirectToAction("DangNhap", "TaiKhoan");
+
+            ViewBag.HoTen = await _context.KhachHang
+                .AsNoTracking()
+                .Where(kh => kh.MaKH == maKH.Value)
+                .Select(kh => kh.HoTen)
+                .FirstOrDefaultAsync();
+
+            var danhSach = await (
+                from ds in _context.DonSuaChua.AsNoTracking()
+                join pt in _context.PhuongTien.AsNoTracking()
+                    on ds.MaPT equals pt.MaPT
+                join ch in _context.CuaHang.AsNoTracking()
+                    on ds.MaCH equals ch.MaCH
+                where ds.MaKH == maKH.Value &&
+                    (ds.TrangThai == "Đang sửa chữa" ||
+                     ds.TrangThai == "Sẵn sàng nhận" ||
+                     ds.TrangThai == "Đã nhận")
+                orderby ds.NgayTiepNhan descending
+                select new TrangThaiSuaChuaViewModel
+                {
+                    MaDon = ds.MaDon,
+                    MaYC = ds.MaYC,
+                    BienSo = pt.BienSo,
+                    TenPhuongTien = (pt.HangXe ?? "") + " " + (pt.DongXe ?? ""),
+                    TenCuaHang = ch.TenCH,
+                    NgayTiepNhan = ds.NgayTiepNhan,
+                    NgayHoanThanh = ds.NgayHoanThanh,
+                    TongTien = ds.TongTien,
+                    TrangThai = ds.TrangThai,
+                    MaHD = _context.HoaDon
+                        .Where(hd => ds.MaYC.HasValue &&
+                                     hd.MaYC == ds.MaYC.Value &&
+                                     hd.MaKH == maKH.Value)
+                        .Select(hd => (int?)hd.MaHD)
+                        .FirstOrDefault()
                 }
             ).ToListAsync();
 
-            return View(danhSach);
+            return View("~/Views/YeuCauCuuHo/TrangThaiSuaChua.cshtml", danhSach);
+        }
+        [HttpGet]
+        public async Task<IActionResult> XemHoaDon(int maHD)
+        {
+            var maKH = await LayMaKhachHang();
+
+            if (maKH == null)
+                return RedirectToAction("DangNhap", "TaiKhoan");
+
+            var hoaDon = await _context.HoaDon
+                .Include(hd => hd.KhachHang)
+                .Include(hd => hd.CuaHang)
+                .Include(hd => hd.YeuCauCuuHo)
+                .Include(hd => hd.ChiTietHoaDons)
+                .FirstOrDefaultAsync(hd =>
+                    hd.MaHD == maHD &&
+                    hd.MaKH == maKH.Value);
+
+            if (hoaDon == null)
+                return NotFound("Không tìm thấy hóa đơn hoặc bạn không có quyền xem hóa đơn này.");
+
+            return View("~/Views/YeuCauCuuHo/ChiTietHoaDon.cshtml", hoaDon);
         }
     }
 }

@@ -1,0 +1,739 @@
+﻿@model HeThongCuuHo.Models.HoaDon
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Chi tiết hóa đơn";
+    string hoTen = Model.KhachHang?.HoTen ?? "Khách hàng";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHA TRANG RESCUE | Chi tiết hóa đơn</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: 'Inter', sans-serif;
+                background: #f5f6fa;
+                color: #263445;
+                font-size: 13px;
+            }
+
+            .sidebar {
+                width: 260px;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: 0;
+                background: #182638;
+                color: white;
+                padding: 25px 17px;
+                z-index: 1000;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 5px 10px 30px;
+            }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                background: #e53935;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                flex-shrink: 0;
+            }
+
+            .brand-name {
+                font-size: 15px;
+                font-weight: 800;
+                letter-spacing: .3px;
+                line-height: 1.5;
+            }
+
+                .brand-name span {
+                    color: #ff5550;
+                }
+
+            .brand-subtitle {
+                color: #8290a1;
+                font-size: 9px;
+                letter-spacing: 1.1px;
+                font-weight: 600;
+            }
+
+            .menu-label {
+                color: #8290a1;
+                font-size: 10px;
+                font-weight: 700;
+                margin: 15px 12px 10px;
+                letter-spacing: 1px;
+            }
+
+            .menu-item {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                padding: 13px 14px;
+                color: #bdc7d4;
+                text-decoration: none;
+                border-radius: 7px;
+                margin-bottom: 5px;
+                font-size: 12px;
+                font-weight: 600;
+                transition: .2s;
+            }
+
+                .menu-item:hover {
+                    background: #293c53;
+                    color: white;
+                }
+
+                .menu-item.active {
+                    background: #e53935;
+                    color: white;
+                }
+
+                .menu-item i {
+                    width: 19px;
+                    text-align: center;
+                    font-size: 14px;
+                }
+
+            .sidebar-bottom {
+                position: absolute;
+                bottom: 22px;
+                left: 17px;
+                right: 17px;
+            }
+
+            .logout-btn {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                width: 100%;
+                padding: 13px 14px;
+                background: transparent;
+                border: 0;
+                border-radius: 7px;
+                color: #bdc7d4;
+                font-family: inherit;
+                font-size: 12px;
+                font-weight: 600;
+                text-align: left;
+                transition: .2s;
+                cursor: pointer;
+            }
+
+                .logout-btn:hover {
+                    background: #293c53;
+                    color: #ff5550;
+                }
+
+                .logout-btn i {
+                    width: 19px;
+                    text-align: center;
+                }
+
+            .main {
+                margin-left: 260px;
+                padding: 30px 35px;
+                min-height: 100vh;
+            }
+
+            .topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 28px;
+                gap: 15px;
+            }
+
+            .page-title {
+                font-size: 23px;
+                font-weight: 800;
+                margin: 0;
+                color: #182638;
+            }
+
+            .page-subtitle {
+                color: #8994a3;
+                font-size: 12px;
+                margin-top: 5px;
+            }
+
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: white;
+                padding: 9px 16px;
+                border-radius: 11px;
+                border: 1px solid #edf0f4;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
+            }
+
+            .avatar {
+                width: 38px;
+                height: 38px;
+                background: #fff0ef;
+                color: #e53935;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                font-size: 15px;
+            }
+
+            .user-name {
+                font-size: 12px;
+                font-weight: 700;
+                color: #263445;
+            }
+
+            .user-role {
+                font-size: 10px;
+                color: #929ba8;
+                margin-top: 3px;
+            }
+
+            .card-custom {
+                background: white;
+                border: 1px solid #edf0f4;
+                border-radius: 14px;
+                box-shadow: 0 3px 15px rgba(0,0,0,.035);
+                margin-bottom: 25px;
+                overflow: hidden;
+            }
+
+            .card-header-custom {
+                padding: 20px 24px;
+                border-bottom: 1px solid #edf0f4;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #fafbfc;
+            }
+
+            .invoice-content {
+                padding: 25px;
+            }
+
+            .invoice-brand {
+                color: #e53935;
+                font-size: 22px;
+                font-weight: 800;
+            }
+
+            .invoice-number {
+                color: #e53935;
+                font-weight: 700;
+            }
+
+            .section-title {
+                font-size: 14px;
+                font-weight: 800;
+                color: #182638;
+                margin-bottom: 15px;
+            }
+
+            .info-box {
+                background: #f8f9fc;
+                border-radius: 10px;
+                padding: 18px;
+                height: 100%;
+            }
+
+            .info-label {
+                color: #8994a3;
+                font-size: 11px;
+                margin-bottom: 5px;
+            }
+
+            .info-value {
+                font-weight: 600;
+                color: #263445;
+                overflow-wrap: anywhere;
+            }
+
+            .status-badge {
+                display: inline-block;
+                padding: 6px 12px;
+                border-radius: 20px;
+                background: #fef7e0;
+                color: #b06000;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .table-custom {
+                margin: 0;
+            }
+
+                .table-custom th {
+                    background: #f8f9fa;
+                    color: #5c6878;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    font-size: 11px;
+                    letter-spacing: .5px;
+                    padding: 14px 18px;
+                    border-bottom: 1px solid #edf0f4;
+                }
+
+                .table-custom td {
+                    padding: 14px 18px;
+                    vertical-align: middle;
+                    color: #263445;
+                    border-bottom: 1px solid #edf0f4;
+                    font-weight: 500;
+                }
+
+            .total-section {
+                max-width: 400px;
+                margin-left: auto;
+                background: #f8f9fc;
+                border-radius: 12px;
+                padding: 20px;
+            }
+
+            .total-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                margin-bottom: 13px;
+            }
+
+            .grand-total {
+                border-top: 1px solid #ddd;
+                padding-top: 15px;
+                margin-top: 15px;
+                color: #e53935;
+                font-size: 20px;
+                font-weight: 800;
+            }
+
+            .note-box {
+                background: #fff8e6;
+                border-left: 4px solid #f0ad4e;
+                padding: 15px;
+                border-radius: 6px;
+                white-space: pre-wrap;
+            }
+
+            .btn-back {
+                background: #182638;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 18px;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .btn-back:hover {
+                    background: #293c53;
+                    color: white;
+                }
+
+            .btn-print {
+                background: #e53935;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 10px 18px;
+                font-weight: 600;
+            }
+
+                .btn-print:hover {
+                    background: #bd2525;
+                    color: white;
+                }
+
+            .footer {
+                text-align: center;
+                color: #a0a8b3;
+                font-size: 11px;
+                padding: 30px 0 10px;
+            }
+
+            @@media (max-width: 900px) {
+                .sidebar {
+                    width: 70px;
+                    padding: 20px 9px;
+                }
+
+                .brand {
+                    justify-content: center;
+                    padding: 5px 0 30px;
+                }
+
+                .brand-name,
+                .brand-subtitle,
+                .menu-label,
+                .menu-item span,
+                .sidebar-bottom {
+                    display: none;
+                }
+
+                .menu-item {
+                    justify-content: center;
+                    padding: 14px 5px;
+                }
+
+                    .menu-item i {
+                        font-size: 17px;
+                    }
+
+                .main {
+                    margin-left: 70px;
+                    padding: 22px;
+                }
+            }
+
+            @@media (max-width: 600px) {
+                .main {
+                    padding: 15px 10px;
+                }
+
+                .topbar {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                .invoice-content {
+                    padding: 15px;
+                }
+            }
+
+            @@media print {
+                body {
+                    background: white;
+                }
+
+                .sidebar,
+                .topbar,
+                .no-print,
+                .footer {
+                    display: none !important;
+                }
+
+                .main {
+                    margin: 0;
+                    padding: 0;
+                }
+
+                .card-custom {
+                    box-shadow: none;
+                    border: none;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-truck-fast text-white"></i>
+            </div>
+            <div>
+                <div class="brand-name">
+                    NHA TRANG <span>RESCUE</span>
+                </div>
+                <div class="brand-subtitle">CUSTOMER PORTAL</div>
+            </div>
+        </div>
+
+        <div class="menu-label">KHÁCH HÀNG</div>
+
+        <a href="/KhachHang/Index" class="menu-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Trang chủ</span>
+        </a>
+
+        <a href="/YeuCauCuuHo/Create" class="menu-item">
+            <i class="fa-solid fa-truck-medical"></i>
+            <span>Yêu cầu cứu hộ</span>
+        </a>
+
+        <a href="/YeuCauCuuHo/Index" class="menu-item active">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Lịch sử cứu hộ</span>
+        </a>
+
+        <a href="/YeuCauCuuHo/TrangThaiSuaChua" class="menu-item">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Trạng thái sửa chữa</span>
+        </a>
+
+        <a href="/KhachHang/PhuongTien" class="menu-item">
+            <i class="fa-solid fa-car"></i>
+            <span>Phương tiện của tôi</span>
+        </a>
+
+        <div class="menu-label mt-4">TÀI KHOẢN</div>
+
+        <a href="/TaiKhoan/ThongTin" class="menu-item">
+            <i class="fa-solid fa-user"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">Chi tiết hóa đơn</h1>
+                <div class="page-subtitle">Thông tin chi tiết chi phí cứu hộ và sửa chữa phương tiện</div>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                    <div class="user-name">@hoTen</div>
+                    <div class="user-role">Khách hàng</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-custom">
+            <div class="card-header-custom">
+                <h5 class="mb-0 fw-bold" style="font-size:14px;">
+                    <i class="fa-solid fa-file-invoice-dollar me-2 text-danger"></i>
+                    Hóa đơn thanh toán
+                </h5>
+                <span class="status-badge">@Model.TrangThai</span>
+            </div>
+
+            <div class="invoice-content">
+                <div class="d-flex justify-content-between flex-wrap gap-3 border-bottom pb-4">
+                    <div>
+                        <div class="invoice-brand">
+                            <i class="fa-solid fa-truck-fast me-2"></i>NHA TRANG RESCUE
+                        </div>
+                        <div class="text-muted mt-2">Dịch vụ cứu hộ và sửa chữa phương tiện</div>
+                    </div>
+
+                    <div class="text-md-end">
+                        <h3 class="fw-bold mb-2">HÓA ĐƠN</h3>
+                        <div class="invoice-number">Mã hóa đơn: #@Model.MaHD</div>
+                        <div class="text-muted mt-2">
+                            Ngày lập: @Model.NgayLap.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                        <div class="text-muted">
+                            Mã yêu cầu: #@Model.MaYC
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <div class="section-title">
+                                <i class="fa-solid fa-user me-2 text-danger"></i>Khách hàng
+                            </div>
+                            <div class="info-label">Họ tên</div>
+                            <div class="info-value mb-3">
+                                @(Model.KhachHang?.HoTen ?? "Chưa cập nhật")
+                            </div>
+                            <div class="info-label">Mã khách hàng</div>
+                            <div class="info-value">@Model.MaKH</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <div class="section-title">
+                                <i class="fa-solid fa-store me-2 text-danger"></i>Cửa hàng cứu hộ
+                            </div>
+                            <div class="info-label">Tên cửa hàng</div>
+                            <div class="info-value mb-3">
+                                @(Model.CuaHang?.TenCH ?? "Chưa cập nhật")
+                            </div>
+                            <div class="info-label">Địa điểm cứu hộ</div>
+                            <div class="info-value">
+                                @(Model.YeuCauCuuHo?.DiaDiem ?? "Chưa cập nhật")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="section-title">
+                        <i class="fa-solid fa-screwdriver-wrench me-2 text-danger"></i>
+                        Thông tin sự cố
+                    </div>
+                    <div class="info-box">
+                        @(Model.YeuCauCuuHo?.MoTaSuCo ?? "Không có mô tả sự cố")
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="section-title">
+                        <i class="fa-solid fa-route me-2 text-danger"></i>
+                        Thông tin quãng đường cứu hộ
+                    </div>
+                    <div class="info-box">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="info-label">Khoảng cách</div>
+                                <div class="info-value">@Model.KhoangCach.ToString("N2") km</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-label">Đơn giá mỗi km</div>
+                                <div class="info-value">@Model.DonGiaMoiKm.ToString("N0") đ/km</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="section-title">
+                        <i class="fa-solid fa-receipt me-2 text-danger"></i>
+                        Chi tiết chi phí
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-custom table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Khoản phí</th>
+                                    <th class="text-end">Số tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Phí cứu hộ</td>
+                                    <td class="text-end">@Model.PhiCuuHo.ToString("N0") đ</td>
+                                </tr>
+                                <tr>
+                                    <td>Tiền sửa chữa</td>
+                                    <td class="text-end">@Model.TienSuaChua.ToString("N0") đ</td>
+                                </tr>
+                                <tr>
+                                    <td>Tiền phụ tùng</td>
+                                    <td class="text-end">@Model.TienPhuTung.ToString("N0") đ</td>
+                                </tr>
+                                <tr>
+                                    <td>Chi phí khác</td>
+                                    <td class="text-end">@Model.ChiPhiKhac.ToString("N0") đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @if (Model.ChiTietHoaDons != null && Model.ChiTietHoaDons.Any())
+                {
+                    <div class="mt-4">
+                        <div class="section-title">
+                            <i class="fa-solid fa-gears me-2 text-danger"></i>
+                            Danh sách phụ tùng
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-custom table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Tên phụ tùng</th>
+                                        <th class="text-center">Số lượng</th>
+                                        <th class="text-end">Đơn giá</th>
+                                        <th class="text-end">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.ChiTietHoaDons)
+                                    {
+                                        <tr>
+                                            <td>@item.TenHangHoa</td>
+                                            <td class="text-center">@item.SoLuong</td>
+                                            <td class="text-end">@item.DonGia.ToString("N0") đ</td>
+                                            <td class="text-end">@item.ThanhTien.ToString("N0") đ</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+
+                <div class="total-section mt-4">
+                    <div class="total-row">
+                        <span>Phí cứu hộ</span>
+                        <strong>@Model.PhiCuuHo.ToString("N0") đ</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>Tiền sửa chữa</span>
+                        <strong>@Model.TienSuaChua.ToString("N0") đ</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>Tiền phụ tùng</span>
+                        <strong>@Model.TienPhuTung.ToString("N0") đ</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>Chi phí khác</span>
+                        <strong>@Model.ChiPhiKhac.ToString("N0") đ</strong>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>TỔNG CỘNG</span>
+                        <span>@Model.TongTien.ToString("N0") đ</span>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+                {
+                    <div class="mt-4">
+                        <div class="section-title">Ghi chú</div>
+                        <div class="note-box">@Model.GhiChu</div>
+                    </div>
+                }
+
+                <div class="d-flex justify-content-between flex-wrap gap-2 mt-5 no-print">
+                    <a href="/YeuCauCuuHo/Index" class="btn-back">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Quay lại lịch sử
+                    </a>
+
+                    <button type="button" class="btn-print" onclick="window.print()">
+                        <i class="fa-solid fa-print me-2"></i>In hóa đơn
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 NHA TRANG RESCUE. ALL RIGHTS RESERVED.
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

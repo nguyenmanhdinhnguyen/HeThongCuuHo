@@ -45,5 +45,8 @@ namespace HeThongCuuHo.Models
         public string? TrangThai { get; set; }
         public string? HoTen { get; set; }
         public DateTime? ThoiGianYeuCau { get; set; }
+        public int? MaHD { get; set; }
+
+        public bool CoHoaDon { get; set; }
     }
 }

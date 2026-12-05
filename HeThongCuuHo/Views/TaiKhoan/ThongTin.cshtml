@@ -1,4 +1,4 @@
-﻿@model HeThongCuuHo.Models.ThongTinTaiKhoanViewModel
+@model HeThongCuuHo.Models.ThongTinTaiKhoanViewModel
 
 @{
     Layout = null;
@@ -33,7 +33,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>NHA TRANG RESCUE | Thông tin tài khoản</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -41,598 +40,528 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-            * {
-                box-sizing: border-box;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f5f6fa;
+            color: #263445;
+            font-size: 13px;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #182638;
+            color: white;
+            padding: 25px 17px;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 30px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: #e53935;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            line-height: 1.5;
+        }
+
+            .brand-name span {
+                color: #ff5550;
             }
 
-            body {
-                margin: 0;
-                font-family: 'Inter', sans-serif;
-                background: #f5f6fa;
-                color: #263445;
-            }
+        .brand-subtitle {
+            color: #8290a1;
+            font-size: 9px;
+            letter-spacing: 1.1px;
+            font-weight: 600;
+        }
 
-            .sidebar {
-                width: 260px;
-                height: 100vh;
-                position: fixed;
-                top: 0;
-                left: 0;
-                background: #182638;
+        .menu-label {
+            color: #8290a1;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 15px 12px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #bdc7d4;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-bottom: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+            .menu-item:hover {
+                background: #293c53;
                 color: white;
-                padding: 25px 17px;
-                z-index: 1000;
             }
 
-            .brand {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 5px 10px 30px;
-            }
-
-            .brand-icon {
-                width: 43px;
-                height: 43px;
+            .menu-item.active {
                 background: #e53935;
-                border-radius: 6px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 20px;
-                flex-shrink: 0;
-            }
-
-            .brand-name {
-                font-size: 15px;
-                font-weight: 800;
-                letter-spacing: .3px;
-                line-height: 1.5;
-            }
-
-                .brand-name span {
-                    color: #ff5550;
-                }
-
-            .brand-subtitle {
-                color: #8290a1;
-                font-size: 9px;
-                letter-spacing: 1.1px;
-                font-weight: 600;
-            }
-
-            .menu-label {
-                color: #8290a1;
-                font-size: 10px;
-                font-weight: 700;
-                margin: 15px 12px 10px;
-                letter-spacing: 1px;
-            }
-
-            .menu-item {
-                display: flex;
-                align-items: center;
-                gap: 13px;
-                padding: 13px 14px;
-                color: #bdc7d4;
-                text-decoration: none;
-                border-radius: 5px;
-                margin-bottom: 5px;
-                font-size: 12px;
-                font-weight: 600;
-                transition: .2s;
-            }
-
-                .menu-item:hover {
-                    background: #293c53;
-                    color: white;
-                }
-
-                .menu-item.active {
-                    background: #e53935;
-                    color: white;
-                }
-
-                .menu-item i {
-                    width: 19px;
-                    text-align: center;
-                    font-size: 14px;
-                }
-
-            .sidebar-bottom {
-                position: absolute;
-                bottom: 22px;
-                left: 17px;
-                right: 17px;
-            }
-
-            .logout-btn {
-                display: flex;
-                align-items: center;
-                gap: 13px;
-                width: 100%;
-                padding: 13px 14px;
-                background: transparent;
-                border: 0;
-                border-radius: 5px;
-                color: #bdc7d4;
-                font-family: inherit;
-                font-size: 12px;
-                font-weight: 600;
-                text-align: left;
-                transition: .2s;
-            }
-
-                .logout-btn:hover {
-                    background: #293c53;
-                    color: #ff5550;
-                }
-
-                .logout-btn i {
-                    width: 19px;
-                    text-align: center;
-                }
-
-            .main {
-                margin-left: 260px;
-                padding: 30px 35px;
-                min-height: 100vh;
-            }
-
-            .topbar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 28px;
-                gap: 15px;
-            }
-
-            .page-title {
-                font-size: 23px;
-                font-weight: 800;
-                margin: 0;
-                color: #182638;
-            }
-
-            .page-subtitle {
-                color: #8994a3;
-                font-size: 12px;
-                margin-top: 5px;
-            }
-
-            .user-info {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                background: white;
-                padding: 9px 15px;
-                border-radius: 6px;
-                border: 1px solid #edf0f4;
-            }
-
-            .avatar {
-                width: 38px;
-                height: 38px;
-                background: #fff0ef;
-                color: #e53935;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-            }
-
-            .user-name {
-                font-size: 12px;
-                font-weight: 700;
-                color: #263445;
-            }
-
-            .user-role {
-                font-size: 10px;
-                color: #929ba8;
-                margin-top: 3px;
-            }
-
-            .welcome {
-                background: linear-gradient(115deg, #e53935, #bd2525);
-                border-radius: 8px;
-                padding: 27px 30px;
                 color: white;
-                position: relative;
-                overflow: hidden;
-                margin-bottom: 25px;
-                box-shadow: 0 5px 15px rgba(229,57,53,.12);
             }
 
-                .welcome::after {
-                    content: "\f2bd";
-                    font-family: "Font Awesome 6 Free";
-                    font-weight: 900;
-                    position: absolute;
-                    right: 55px;
-                    top: 10px;
-                    font-size: 115px;
-                    color: rgba(255,255,255,.09);
-                }
+            .menu-item i {
+                width: 19px;
+                text-align: center;
+                font-size: 14px;
+            }
 
-                .welcome h2 {
-                    font-size: 21px;
-                    font-weight: 800;
-                    margin-bottom: 9px;
-                    position: relative;
-                    z-index: 1;
-                }
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 22px;
+            left: 17px;
+            right: 17px;
+        }
 
-                .welcome p {
-                    color: #ffe1e0;
-                    font-size: 12px;
-                    margin-bottom: 0;
-                    position: relative;
-                    z-index: 1;
-                }
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            width: 100%;
+            padding: 13px 14px;
+            background: transparent;
+            border: 0;
+            border-radius: 7px;
+            color: #bdc7d4;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            transition: .2s;
+            cursor: pointer;
+        }
 
-            .section-title {
-                font-size: 15px;
+            .logout-btn:hover {
+                background: #293c53;
+                color: #ff5550;
+            }
+
+            .logout-btn i {
+                width: 19px;
+                text-align: center;
+            }
+
+        .main {
+            margin-left: 260px;
+            padding: 30px 35px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            color: #182638;
+        }
+
+        .page-subtitle {
+            color: #8994a3;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 9px 16px;
+            border-radius: 11px;
+            border: 1px solid #edf0f4;
+            box-shadow: 0 3px 15px rgba(0,0,0,.035);
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: #fff0ef;
+            color: #e53935;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 15px;
+        }
+
+        .user-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #263445;
+        }
+
+        .user-role {
+            font-size: 10px;
+            color: #929ba8;
+            margin-top: 3px;
+        }
+
+        .welcome {
+            background: linear-gradient(115deg, #e53935, #bd2525);
+            border-radius: 14px;
+            padding: 28px 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(229,57,53,.12);
+        }
+
+            .welcome::after {
+                content: "\f2bd";
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                right: 55px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 110px;
+                color: rgba(255,255,255,.09);
+            }
+
+            .welcome h2 {
+                font-size: 20px;
                 font-weight: 800;
-                color: #263445;
-                margin-bottom: 15px;
-            }
-
-            .info-card {
-                background: white;
-                border: 1px solid #edf0f4;
-                border-radius: 7px;
-                height: 100%;
-                overflow: hidden;
-            }
-
-            .card-heading {
-                padding: 19px 21px;
-                border-bottom: 1px solid #edf0f4;
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            }
-
-            .heading-icon {
-                width: 38px;
-                height: 38px;
-                background: #fff0ef;
-                color: #e53935;
-                border-radius: 6px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 15px;
-                flex-shrink: 0;
-            }
-
-            .card-heading h5 {
-                font-size: 13px;
-                font-weight: 800;
-                color: #263445;
-                margin: 0;
-            }
-
-            .card-heading p {
-                font-size: 10px;
-                color: #929ba8;
-                margin: 4px 0 0;
-            }
-
-            .card-body {
-                padding: 22px;
-            }
-
-            .form-label {
-                font-size: 11px;
-                font-weight: 700;
-                color: #526071;
                 margin-bottom: 8px;
             }
 
-            .form-control {
-                height: 42px;
-                border: 1px solid #e2e7ee;
-                border-radius: 5px;
-                font-family: inherit;
+            .welcome p {
+                color: rgba(255,255,255,.88);
                 font-size: 12px;
-                color: #263445;
-                padding: 9px 12px;
+                margin-bottom: 0;
             }
 
-                .form-control:focus {
-                    border-color: #e53935;
-                    box-shadow: 0 0 0 3px rgba(229,57,53,.08);
-                }
+        .info-card {
+            background: white;
+            border: 1px solid #edf0f4;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.035);
+            overflow: hidden;
+            transition: .2s;
+        }
 
-                .form-control:disabled {
-                    background: #f5f6fa;
-                    color: #8994a3;
-                }
-
-            .form-group {
-                margin-bottom: 17px;
+            .info-card:hover {
+                box-shadow: 0 8px 22px rgba(0,0,0,.06);
             }
 
-            .form-text {
-                color: #929ba8;
-                font-size: 10px;
-                margin-top: 6px;
+        .card-heading {
+            padding: 20px 24px;
+            border-bottom: 1px solid #edf0f4;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fafbfc;
+        }
+
+        .heading-icon {
+            width: 42px;
+            height: 42px;
+            background: #fff0ef;
+            color: #e53935;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+            .heading-icon.blue {
+                background: #e8f0fe;
+                color: #1a73e8;
             }
 
-            .field-validation-error {
-                display: block;
-                color: #e53935;
-                font-size: 10px;
-                margin-top: 5px;
+            .heading-icon.green {
+                background: #e6f4ea;
+                color: #137333;
             }
 
-            .account-details {
-                background: #f8f9fb;
-                border-radius: 6px;
-                padding: 15px;
-                margin-top: 5px;
+        .card-heading h5 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #263445;
+            margin: 0;
+        }
+
+        .card-heading p {
+            font-size: 11px;
+            color: #929ba8;
+            margin: 3px 0 0;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #526071;
+            margin-bottom: 7px;
+        }
+
+        .form-control {
+            height: 44px;
+            border: 1px solid #e2e7ee;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            color: #263445;
+            padding: 10px 14px;
+            transition: .2s;
+        }
+
+            .form-control:focus {
+                border-color: #e53935;
+                box-shadow: 0 0 0 3px rgba(229,57,53,.08);
             }
 
-            .detail-row {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                padding: 9px 0;
-                border-bottom: 1px solid #e9edf2;
-                font-size: 11px;
-            }
-
-                .detail-row:last-child {
-                    border-bottom: none;
-                }
-
-            .detail-label {
+            .form-control:disabled {
+                background: #f8f9fa;
                 color: #8994a3;
             }
 
-            .detail-value {
-                font-weight: 700;
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-text {
+            color: #929ba8;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .account-details {
+            background: #f8f9fb;
+            border-radius: 10px;
+            padding: 16px;
+            border: 1px solid #edf0f4;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 12px;
+        }
+
+            .detail-row:last-child {
+                border-bottom: none;
+            }
+
+        .detail-label {
+            color: #8994a3;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: #263445;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .status-active {
+            color: #137333;
+            background: #e6f4ea;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .status-locked {
+            color: #c5221f;
+            background: #fdebea;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .form-note {
+            background: #fdf8f6;
+            border-left: 3px solid #e53935;
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .btn-save {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #e53935;
+            color: white;
+            border: 1px solid #e53935;
+            border-radius: 8px;
+            padding: 11px 20px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+            .btn-save:hover {
+                background: #bd2525;
+                border-color: #bd2525;
+                color: white;
+                transform: translateY(-1px);
+            }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            color: #64748b;
+            border: 1px solid #e2e7ee;
+            border-radius: 8px;
+            padding: 11px 20px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+            .btn-back:hover {
+                background: #f8f9fa;
                 color: #263445;
-                text-align: right;
-                overflow-wrap: anywhere;
             }
 
-            .status-active {
-                color: #269b59;
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .password-input {
+            position: relative;
+        }
+
+            .password-input .form-control {
+                padding-right: 44px;
             }
 
-            .status-locked {
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: #929ba8;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+            .toggle-password:hover {
                 color: #e53935;
             }
 
-            .form-note {
-                background: #f5f6fa;
-                border-left: 3px solid #e53935;
-                border-radius: 4px;
-                padding: 12px 14px;
-                color: #7c8795;
-                font-size: 10px;
-                line-height: 1.7;
-                margin-top: 5px;
+        .footer {
+            text-align: center;
+            color: #a0a8b3;
+            font-size: 11px;
+            padding: 30px 0 10px;
+        }
+
+        @@media (max-width: 900px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 9px;
             }
 
-            .btn-save {
-                display: inline-flex;
-                align-items: center;
+            .brand {
                 justify-content: center;
-                gap: 8px;
-                background: #e53935;
-                color: white;
-                border: 1px solid #e53935;
-                border-radius: 5px;
-                padding: 10px 17px;
-                font-family: inherit;
-                font-size: 11px;
-                font-weight: 800;
-                transition: .2s;
+                padding: 5px 0 30px;
             }
 
-                .btn-save:hover {
-                    background: #bd2525;
-                    border-color: #bd2525;
-                    color: white;
-                }
+            .brand-name,
+            .brand-subtitle,
+            .menu-label,
+            .menu-item span,
+            .logout-btn span,
+            .sidebar-bottom {
+                display: none;
+            }
 
-            .btn-back {
-                display: inline-flex;
-                align-items: center;
+            .menu-item {
                 justify-content: center;
-                gap: 8px;
-                background: white;
-                color: #64748b;
-                border: 1px solid #e2e7ee;
-                border-radius: 5px;
-                padding: 10px 17px;
-                text-decoration: none;
-                font-family: inherit;
-                font-size: 11px;
-                font-weight: 700;
+                padding: 14px 5px;
             }
 
-                .btn-back:hover {
-                    background: #f5f6fa;
-                    color: #263445;
+                .menu-item i {
+                    font-size: 17px;
                 }
 
-            .form-actions {
-                display: flex;
-                justify-content: flex-end;
-                gap: 9px;
-                margin-top: 20px;
-                padding-top: 17px;
-                border-top: 1px solid #edf0f4;
+            .main {
+                margin-left: 70px;
+                padding: 22px;
             }
-
-            .password-input {
-                position: relative;
-            }
-
-                .password-input .form-control {
-                    padding-right: 42px;
-                }
-
-            .toggle-password {
-                position: absolute;
-                right: 12px;
-                top: 50%;
-                transform: translateY(-50%);
-                border: 0;
-                background: transparent;
-                color: #929ba8;
-                cursor: pointer;
-                font-size: 12px;
-            }
-
-                .toggle-password:hover {
-                    color: #e53935;
-                }
-
-            .password-divider {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin: 25px 0 20px;
-                padding-top: 22px;
-                border-top: 1px solid #edf0f4;
-                color: #263445;
-                font-size: 13px;
-                font-weight: 800;
-            }
-
-                .password-divider i {
-                    color: #e53935;
-                }
-
-            .alert {
-                font-size: 12px;
-                border-radius: 6px;
-            }
-
-            .footer {
-                text-align: center;
-                color: #a0a8b3;
-                font-size: 10px;
-                padding: 25px 0 5px;
-            }
-
-            @@media (max-width: 1100px) {
-                .main {
-                    padding: 25px;
-                }
-            }
-
-            @@media (max-width: 900px) {
-                .sidebar {
-                    width: 70px;
-                    padding: 20px 9px;
-                }
-
-                .brand {
-                    justify-content: center;
-                    padding: 5px 0 30px;
-                }
-
-                .brand-name,
-                .brand-subtitle,
-                .menu-label,
-                .menu-item span,
-                .logout-btn span,
-                .sidebar-bottom {
-                    display: none;
-                }
-
-                .menu-item {
-                    justify-content: center;
-                    padding: 14px 5px;
-                }
-
-                    .menu-item i {
-                        font-size: 17px;
-                    }
-
-                .main {
-                    margin-left: 70px;
-                    padding: 22px;
-                }
-            }
-
-            @@media (max-width: 600px) {
-                .main {
-                    padding: 15px;
-                }
-
-                .topbar {
-                    align-items: flex-start;
-                    gap: 10px;
-                }
-
-                .page-title {
-                    font-size: 19px;
-                }
-
-                .page-subtitle {
-                    font-size: 10px;
-                }
-
-                .welcome {
-                    padding: 23px;
-                }
-
-                    .welcome h2 {
-                        font-size: 18px;
-                    }
-
-                    .welcome p {
-                        max-width: 85%;
-                    }
-
-                    .welcome::after {
-                        right: 15px;
-                        top: 35px;
-                        font-size: 75px;
-                    }
-
-                .user-info {
-                    padding: 7px;
-                }
-
-                    .user-info .user-text {
-                        display: none;
-                    }
-
-                .card-body {
-                    padding: 17px;
-                }
-
-                .form-actions {
-                    flex-direction: column-reverse;
-                }
-
-                    .form-actions button,
-                    .form-actions a {
-                        width: 100%;
-                    }
-            }
+        }
     </style>
 </head>
 
 <body>
 
     <aside class="sidebar">
-
         <div class="brand">
             <div class="brand-icon">
-                <i class="fa-solid fa-truck-fast"></i>
+                <i class="fa-solid fa-truck-fast text-white"></i>
             </div>
-
             <div>
                 <div class="brand-name">
                     NHA TRANG <span>RESCUE</span>
@@ -644,22 +573,18 @@
         @if (Model.VaiTro == "KhachHang")
         {
             <div class="menu-label">KHÁCH HÀNG</div>
-
             <a href="/KhachHang/Index" class="menu-item">
                 <i class="fa-solid fa-house"></i>
                 <span>Trang chủ</span>
             </a>
-
             <a href="/YeuCauCuuHo/Create" class="menu-item">
                 <i class="fa-solid fa-truck-medical"></i>
                 <span>Yêu cầu cứu hộ</span>
             </a>
-
             <a href="/YeuCauCuuHo/Index" class="menu-item">
                 <i class="fa-solid fa-clock-rotate-left"></i>
                 <span>Lịch sử cứu hộ</span>
             </a>
-
             <a href="/KhachHang/PhuongTien" class="menu-item">
                 <i class="fa-solid fa-car"></i>
                 <span>Phương tiện của tôi</span>
@@ -668,24 +593,33 @@
         else if (Model.VaiTro == "ChuCuaHang")
         {
             <div class="menu-label">CỬA HÀNG</div>
-
             <a href="/QuanLyCuaHang/Index" class="menu-item">
                 <i class="fa-solid fa-house"></i>
                 <span>Trang chủ</span>
+            </a>
+            <a href="/QuanLyCuaHang/YeuCauCuuHo" class="menu-item">
+                <i class="fa-solid fa-headset"></i>
+                <span>Yêu cầu cứu hộ</span>
+            </a>
+            <a href="/QuanLyCuaHang/DonSuaChua" class="menu-item">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+                <span>Đơn sửa chữa</span>
             </a>
         }
         else
         {
             <div class="menu-label">QUẢN TRỊ</div>
-
             <a href="/Admin/Index" class="menu-item">
                 <i class="fa-solid fa-house"></i>
                 <span>Trang chủ</span>
             </a>
+            <a href="/QuanLyTaiKhoan/Index" class="menu-item">
+                <i class="fa-solid fa-users-gear"></i>
+                <span>Quản lý tài khoản</span>
+            </a>
         }
 
         <div class="menu-label mt-4">TÀI KHOẢN</div>
-
         <a href="/TaiKhoan/ThongTin" class="menu-item active">
             <i class="fa-solid fa-user"></i>
             <span>Thông tin cá nhân</span>
@@ -694,82 +628,64 @@
         <div class="sidebar-bottom">
             <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
                 @Html.AntiForgeryToken()
-
                 <button type="submit" class="logout-btn">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     <span>Đăng xuất</span>
                 </button>
             </form>
         </div>
-
     </aside>
 
     <main class="main">
-
         @if (TempData["ThongBao"] != null)
         {
             <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="fa-solid fa-circle-check me-2"></i>
-                @TempData["ThongBao"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <i class="fa-solid fa-circle-check me-2"></i> @TempData["ThongBao"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
 
         @if (TempData["Loi"] != null)
         {
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <i class="fa-solid fa-circle-exclamation me-2"></i>
-                @TempData["Loi"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["Loi"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         }
 
         <div class="topbar">
-
             <div>
                 <h1 class="page-title">Thông tin tài khoản</h1>
-                <div class="page-subtitle">
-                    Quản lý thông tin cá nhân và bảo mật tài khoản
-                </div>
+                <div class="page-subtitle">Quản lý thông tin cá nhân và bảo mật tài khoản hệ thống</div>
             </div>
-
             <div class="user-info">
                 <div class="avatar">
                     <i class="fa-solid fa-user"></i>
                 </div>
-
-                <div class="user-text">
+                <div>
                     <div class="user-name">@tenHienThi</div>
                     <div class="user-role">@tenVaiTro</div>
                 </div>
             </div>
-
         </div>
 
         <section class="welcome">
-            <h2>Thông tin tài khoản</h2>
-            <p>
-                Xin chào, @tenHienThi! Bạn có thể cập nhật thông tin cá nhân
-                và thay đổi mật khẩu tại trang này.
-            </p>
+            <h2>Hồ sơ & Bảo mật tài khoản</h2>
+            <p>Cập nhật thông tin liên hệ, tên cửa hàng hoặc thay đổi mật khẩu đăng nhập an toàn.</p>
         </section>
 
-        <h5 class="section-title">Quản lý tài khoản</h5>
-
-        <div class="row g-3">
-
+        <div class="row">
+            <!-- Left Column: Edit Info & Password Change -->
             <div class="col-lg-7">
-
-                <section class="info-card">
-
+                <!-- Personal / Shop Info Card -->
+                <div class="info-card">
                     <div class="card-heading">
                         <div class="heading-icon">
                             <i class="fa-solid fa-id-card"></i>
                         </div>
-
                         <div>
-                            <h5>Thông tin cá nhân</h5>
-                            <p>Cập nhật thông tin liên hệ của tài khoản</p>
+                            <h5>Thông tin chi tiết</h5>
+                            <p>Cập nhật thông tin liên lạc của bạn trong hệ thống</p>
                         </div>
                     </div>
 
@@ -777,44 +693,34 @@
                     {
                         <form asp-controller="TaiKhoan" asp-action="ThongTin" method="post">
                             @Html.AntiForgeryToken()
-
                             <div class="card-body">
-
                                 <div class="form-group">
                                     <label class="form-label">Tên đăng nhập</label>
                                     <input class="form-control" value="@Model.TenDangNhap" disabled>
                                 </div>
-
                                 <div class="form-group">
                                     <label asp-for="HoTen" class="form-label">Họ và tên</label>
                                     <input asp-for="HoTen" class="form-control" placeholder="Nhập họ và tên">
-                                    <span asp-validation-for="HoTen"></span>
+                                    <span asp-validation-for="HoTen" class="text-danger small"></span>
                                 </div>
-
                                 <div class="form-group">
                                     <label asp-for="SoDienThoai" class="form-label">Số điện thoại</label>
                                     <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại">
-                                    <span asp-validation-for="SoDienThoai"></span>
+                                    <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
                                 </div>
-
                                 <div class="form-group">
                                     <label asp-for="Email" class="form-label">Email</label>
                                     <input asp-for="Email" class="form-control" placeholder="Nhập địa chỉ email">
-                                    <span asp-validation-for="Email"></span>
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
                                 </div>
-
                                 <div class="form-actions">
                                     <a href="@trangChu" class="btn-back">
-                                        <i class="fa-solid fa-arrow-left"></i>
-                                        Quay lại
+                                        <i class="fa-solid fa-arrow-left"></i> Quay lại
                                     </a>
-
                                     <button type="submit" class="btn-save">
-                                        <i class="fa-solid fa-floppy-disk"></i>
-                                        Lưu thông tin
+                                        <i class="fa-solid fa-floppy-disk"></i> Lưu thông tin
                                     </button>
                                 </div>
-
                             </div>
                         </form>
                     }
@@ -822,107 +728,76 @@
                     {
                         <form asp-controller="TaiKhoan" asp-action="ThongTin" method="post">
                             @Html.AntiForgeryToken()
-
                             <div class="card-body">
-
                                 <div class="form-group">
                                     <label class="form-label">Tên đăng nhập</label>
                                     <input class="form-control" value="@Model.TenDangNhap" disabled>
                                 </div>
-
                                 <div class="form-group">
                                     <label asp-for="TenCH" class="form-label">Tên cửa hàng</label>
                                     <input asp-for="TenCH" class="form-control" placeholder="Nhập tên cửa hàng">
-                                    <span asp-validation-for="TenCH"></span>
+                                    <span asp-validation-for="TenCH" class="text-danger small"></span>
                                 </div>
-
                                 <div class="form-group">
                                     <label asp-for="DiaChi" class="form-label">Địa chỉ cửa hàng</label>
                                     <input asp-for="DiaChi" class="form-control" placeholder="Nhập địa chỉ cửa hàng">
-                                    <span asp-validation-for="DiaChi"></span>
+                                    <span asp-validation-for="DiaChi" class="text-danger small"></span>
                                 </div>
-
                                 <div class="form-group">
                                     <label asp-for="SoDienThoai" class="form-label">Số điện thoại</label>
                                     <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại">
-                                    <span asp-validation-for="SoDienThoai"></span>
+                                    <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
                                 </div>
-
                                 <div class="form-actions">
                                     <a href="@trangChu" class="btn-back">
-                                        <i class="fa-solid fa-arrow-left"></i>
-                                        Quay lại
+                                        <i class="fa-solid fa-arrow-left"></i> Quay lại
                                     </a>
-
                                     <button type="submit" class="btn-save">
-                                        <i class="fa-solid fa-floppy-disk"></i>
-                                        Lưu thông tin
+                                        <i class="fa-solid fa-floppy-disk"></i> Lưu thông tin
                                     </button>
                                 </div>
-
                             </div>
                         </form>
                     }
                     else
                     {
                         <div class="card-body">
-
                             <div class="form-group">
                                 <label class="form-label">Tên đăng nhập</label>
                                 <input class="form-control" value="@Model.TenDangNhap" disabled>
                             </div>
-
                             <div class="form-group">
-                                <label class="form-label">Vai trò</label>
+                                <label class="form-label">Vai trò hệ thống</label>
                                 <input class="form-control" value="@tenVaiTro" disabled>
                             </div>
-
-                            <div class="account-details">
-                                <div class="detail-row">
-                                    <span class="detail-label">Mã tài khoản</span>
-                                    <span class="detail-value">#@Model.MaTK</span>
-                                </div>
-
-                                <div class="detail-row">
-                                    <span class="detail-label">Trạng thái</span>
-                                    <span class="detail-value @(Model.TrangThai ? "status-active" : "status-locked")">
-                                        @(Model.TrangThai ? "Đang hoạt động" : "Đã khóa")
-                                    </span>
-                                </div>
+                            <div class="form-actions">
+                                <a href="@trangChu" class="btn-back">
+                                    <i class="fa-solid fa-arrow-left"></i> Quay lại
+                                </a>
                             </div>
-
                         </div>
                     }
+                </div>
 
+                <!-- Password Change Card -->
+                <div class="info-card">
                     <div class="card-heading">
-                        <div class="heading-icon">
+                        <div class="heading-icon blue">
                             <i class="fa-solid fa-key"></i>
                         </div>
-
                         <div>
                             <h5>Đổi mật khẩu</h5>
-                            <p>Thay đổi mật khẩu đăng nhập của bạn</p>
+                            <p>Cập nhật mật khẩu bảo mật định kỳ cho tài khoản</p>
                         </div>
                     </div>
 
                     <form asp-controller="TaiKhoan" asp-action="DoiMatKhau" method="post" id="changePasswordForm">
                         @Html.AntiForgeryToken()
-
                         <div class="card-body">
-
                             <div class="form-group">
-                                <label class="form-label" for="MatKhauHienTai">
-                                    Mật khẩu hiện tại
-                                </label>
-
+                                <label class="form-label" for="MatKhauHienTai">Mật khẩu hiện tại</label>
                                 <div class="password-input">
-                                    <input type="password"
-                                           id="MatKhauHienTai"
-                                           name="MatKhauHienTai"
-                                           class="form-control"
-                                           placeholder="Nhập mật khẩu hiện tại"
-                                           required>
-
+                                    <input type="password" id="MatKhauHienTai" name="MatKhauHienTai" class="form-control" placeholder="Nhập mật khẩu hiện tại" required>
                                     <button type="button" class="toggle-password" data-target="MatKhauHienTai">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
@@ -930,40 +805,20 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label" for="MatKhauMoi">
-                                    Mật khẩu mới
-                                </label>
-
+                                <label class="form-label" for="MatKhauMoi">Mật khẩu mới</label>
                                 <div class="password-input">
-                                    <input type="password"
-                                           id="MatKhauMoi"
-                                           name="MatKhauMoi"
-                                           class="form-control"
-                                           placeholder="Nhập mật khẩu mới"
-                                           minlength="6"
-                                           required>
-
+                                    <input type="password" id="MatKhauMoi" name="MatKhauMoi" class="form-control" placeholder="Nhập mật khẩu mới" minlength="6" required>
                                     <button type="button" class="toggle-password" data-target="MatKhauMoi">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
                                 </div>
-
                                 <div class="form-text">Mật khẩu mới phải có ít nhất 6 ký tự.</div>
                             </div>
 
                             <div class="form-group">
-                                <label class="form-label" for="XacNhanMatKhau">
-                                    Xác nhận mật khẩu mới
-                                </label>
-
+                                <label class="form-label" for="XacNhanMatKhau">Xác nhận mật khẩu mới</label>
                                 <div class="password-input">
-                                    <input type="password"
-                                           id="XacNhanMatKhau"
-                                           name="XacNhanMatKhau"
-                                           class="form-control"
-                                           placeholder="Nhập lại mật khẩu mới"
-                                           required>
-
+                                    <input type="password" id="XacNhanMatKhau" name="XacNhanMatKhau" class="form-control" placeholder="Nhập lại mật khẩu mới" required>
                                     <button type="button" class="toggle-password" data-target="XacNhanMatKhau">
                                         <i class="fa-solid fa-eye"></i>
                                     </button>
@@ -971,117 +826,104 @@
                             </div>
 
                             <div class="form-note">
-                                <i class="fa-solid fa-lock me-1"></i>
-                                Không chia sẻ mật khẩu với người khác. Hãy sử dụng mật khẩu khó đoán để bảo vệ tài khoản.
+                                <i class="fa-solid fa-shield-cat me-1 text-danger"></i>
+                                Mẹo bảo mật: Không chia sẻ mật khẩu với người khác và nên kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt.
                             </div>
 
                             <div class="form-actions">
                                 <button type="submit" class="btn-save">
-                                    <i class="fa-solid fa-key"></i>
-                                    Đổi mật khẩu
+                                    <i class="fa-solid fa-key"></i> Đổi mật khẩu
                                 </button>
                             </div>
-
                         </div>
                     </form>
-
-                </section>
-
+                </div>
             </div>
 
+            <!-- Right Column: Account Security & Status Summary -->
             <div class="col-lg-5">
-
-                <section class="info-card">
-
+                <div class="info-card">
                     <div class="card-heading">
-                        <div class="heading-icon">
+                        <div class="heading-icon green">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
-
                         <div>
-                            <h5>Bảo mật tài khoản</h5>
-                            <p>Thông tin đăng nhập và trạng thái tài khoản</p>
+                            <h5>Tổng quan tài khoản</h5>
+                            <p>Trạng thái và thông tin định danh hệ thống</p>
                         </div>
                     </div>
-
                     <div class="card-body">
-
                         <div class="account-details">
-
                             <div class="detail-row">
                                 <span class="detail-label">Mã tài khoản</span>
                                 <span class="detail-value">#@Model.MaTK</span>
                             </div>
-
                             <div class="detail-row">
                                 <span class="detail-label">Tên đăng nhập</span>
                                 <span class="detail-value">@Model.TenDangNhap</span>
                             </div>
-
                             <div class="detail-row">
-                                <span class="detail-label">Vai trò</span>
+                                <span class="detail-label">Vai trò hệ thống</span>
                                 <span class="detail-value">@tenVaiTro</span>
                             </div>
-
                             <div class="detail-row">
                                 <span class="detail-label">Trạng thái</span>
-                                <span class="detail-value @(Model.TrangThai ? "status-active" : "status-locked")">
-                                    @(Model.TrangThai ? "Đang hoạt động" : "Đã khóa")
+                                <span class="detail-value">
+                                    <span class="@(Model.TrangThai ? "status-active" : "status-locked")">
+                                        @(Model.TrangThai ? "Đang hoạt động" : "Đã khóa")
+                                    </span>
                                 </span>
                             </div>
-
                         </div>
 
-                  
-
+                        <div class="mt-4 p-3 bg-light rounded-3 border">
+                            <h6 class="fw-bold mb-2" style="font-size: 12px;"><i class="fa-solid fa-circle-info text-danger me-1"></i> Lưu ý quan trọng</h6>
+                            <p class="text-muted mb-0" style="font-size: 11px; line-height: 1.6;">
+                                Mọi thay đổi về thông tin cá nhân hoặc cửa hàng sẽ được cập nhật ngay lập tức vào hệ thống cứu hộ NHA TRANG RESCUE. Nếu cần hỗ trợ thay đổi tên đăng nhập, vui lòng liên hệ quản trị viên.
+                            </p>
+                        </div>
                     </div>
-
-                </section>
-
+                </div>
             </div>
-
         </div>
 
         <div class="footer">
             © 2026 NHA TRANG RESCUE. ALL RIGHTS RESERVED.
         </div>
-
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-            document.querySelectorAll(".toggle-password").forEach(button => {
-                button.addEventListener("click", function () {
-                    const input = document.getElementById(this.dataset.target);
-                    const icon = this.querySelector("i");
+        document.querySelectorAll(".toggle-password").forEach(button => {
+            button.addEventListener("click", function () {
+                const input = document.getElementById(this.dataset.target);
+                const icon = this.querySelector("i");
 
-                    if (input.type === "password") {
-                        input.type = "text";
-                        icon.classList.remove("fa-eye");
-                        icon.classList.add("fa-eye-slash");
-                    } else {
-                        input.type = "password";
-                        icon.classList.remove("fa-eye-slash");
-                        icon.classList.add("fa-eye");
-                    }
-                });
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.classList.remove("fa-eye");
+                    icon.classList.add("fa-eye-slash");
+                } else {
+                    input.type = "password";
+                    icon.classList.remove("fa-eye-slash");
+                    icon.classList.add("fa-eye");
+                }
             });
+        });
 
-            const passwordForm = document.getElementById("changePasswordForm");
+        const passwordForm = document.getElementById("changePasswordForm");
+        if (passwordForm) {
+            passwordForm.addEventListener("submit", function (event) {
+                const password = document.getElementById("MatKhauMoi").value;
+                const confirmPassword = document.getElementById("XacNhanMatKhau").value;
 
-            if (passwordForm) {
-                passwordForm.addEventListener("submit", function (event) {
-                    const password = document.getElementById("MatKhauMoi").value;
-                    const confirmPassword = document.getElementById("XacNhanMatKhau").value;
-
-                    if (password !== confirmPassword) {
-                        event.preventDefault();
-                        alert("Mật khẩu xác nhận không khớp!");
-                    }
-                });
-            }
+                if (password !== confirmPassword) {
+                    event.preventDefault();
+                    alert("Mật khẩu xác nhận không khớp!");
+                }
+            });
+        }
     </script>
-
 </body>
 </html>

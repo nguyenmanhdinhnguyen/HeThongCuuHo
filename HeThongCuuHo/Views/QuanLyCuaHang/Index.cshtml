@@ -440,7 +440,7 @@
             <span>Yêu cầu cứu hộ</span>
         </a>
 
-        <a href="/QuanLyCuaHang/DonSuaChua" class="menu-item">
+        <a href="/QuanLyCuaHang/QuanLyDonSuaChua" class="menu-item">
             <i class="fa-solid fa-screwdriver-wrench"></i>
             <span>Đơn sửa chữa</span>
         </a>
@@ -448,6 +448,13 @@
         <a href="/QuanLyCuaHang/DichVu" class="menu-item">
             <i class="fa-solid fa-list-check"></i>
             <span>Quản lý dịch vụ</span>
+        </a>
+
+        <a asp-controller="QuanLyCuaHang"
+           asp-action="HoaDon"
+           class="menu-item">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>Quản lý hóa đơn</span>
         </a>
 
         <div class="menu-title">CỬA HÀNG</div>
@@ -587,16 +594,16 @@
             </div>
 
             <div class="col-md-4">
-                <a href="/QuanLyCuaHang/DonSuaChua" class="function-card">
+                <a href="/QuanLyCuaHang/QuanLyDonSuaChua" class="function-card">
                     <div class="function-icon">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                     </div>
 
-                    <h6>Quản lý sửa chữa</h6>
+                    <h6>Đơn sửa chữa</h6>
 
                     <p>
-                        Theo dõi phương tiện, tiến độ sửa chữa
-                        và tình trạng đơn hàng.
+                        Theo dõi các đơn sửa chữa, cập nhật
+                        tiến độ và trạng thái sửa chữa xe.
                     </p>
 
                     <div class="function-footer">

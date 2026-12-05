@@ -23,6 +23,9 @@ namespace HeThongCuuHo.Data
         public DbSet<PhuongTien> PhuongTien { get; set; }
         public DbSet<DichVu> DichVu { get; set; }
         public DbSet<YeuCauCuuHo> YeuCauCuuHo { get; set; }
+        public DbSet<HoaDon> HoaDon { get; set; }
+        public DbSet<ChiTietHoaDon> ChiTietHoaDon { get; set; }
+        public DbSet<ThanhToanCuuHo> ThanhToanCuuHo { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
